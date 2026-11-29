@@ -17,7 +17,7 @@ public:
 };
 
 //-----------------------------------------------------------------
-bool get_csv_info_from_file(FILE* f, const char list_separator, t_setter_data_base * obj);
+bool get_csv_info_from_file(FILE* f, const char list_separator, t_setter_data_base * obj, int max_num_rows);
 bool get_csv_info_from_string_to_row(const char* input_string, const char list_separator, unsigned int R, t_setter_data_base* obj);
 bool get_csv_info_from_string(const char* input_string, const char list_separator, t_setter_data_base* obj);
 

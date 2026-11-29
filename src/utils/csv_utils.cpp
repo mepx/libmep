@@ -25,7 +25,8 @@ void append_to_string(char* &Field, char Ch, size_t L, size_t &CAPACITY_L)
 //--------------------------------------------------------------------------
 bool get_csv_info_from_file(FILE* f,
 							const char list_separator,
-							t_setter_data_base* obj)
+							t_setter_data_base* obj,
+					int max_num_rows)
 {
 	unsigned int max_R = 0;
 	unsigned int max_C = 0;
@@ -109,6 +110,8 @@ bool get_csv_info_from_file(FILE* f,
 						Field[0] = 0;
 						C = 0;
 						L = 0;
+						if (R == max_num_rows)
+							break;
 					}
 					else {// quoted
 						append_to_string(Field, 0xD, L, CAPACITY_L);
