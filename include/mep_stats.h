@@ -75,7 +75,7 @@ public:
 
 	t_mep_all_runs_statistics& operator=(const t_mep_all_runs_statistics& source);
 
-	t_mep_single_run_statistics *get_stat_ptr(unsigned int index)  const;
+	t_mep_single_run_statistics *get_stat_ptr(unsigned int run_index)  const;
 
 	void get_best_error(double &training, double &validation, double &test, double &running_time, int &num_utilized_instructions) const;
 	void get_mean_error(double &training, double &validation, double &test, double &running_time, double &num_utilized_instructions) const;
@@ -139,7 +139,7 @@ public:
 	void append(unsigned int num_generations);
 	void create(unsigned int _num_runs);
 
-	void compute_mean_stddev(bool compute_on_validation, bool compute_on_test);
+	void compute_best_mean_stddev(bool compute_on_validation, bool compute_on_test);
 
 	void to_xml_node(pugi::xml_node parent) const;
 	bool from_xml_node(pugi::xml_node parent,

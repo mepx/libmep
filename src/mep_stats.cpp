@@ -492,7 +492,7 @@ t_mep_all_runs_statistics::t_mep_all_runs_statistics()
 	stats = NULL;
 }
 //---------------------------------------------------------------------------
-void t_mep_all_runs_statistics::compute_mean_stddev(
+void t_mep_all_runs_statistics::compute_best_mean_stddev(
 										bool compute_on_validation,
 										bool compute_on_test)
 {
@@ -1415,9 +1415,9 @@ void t_mep_all_runs_statistics::sort_stats_by_test_error(bool ascending)
 		qsort((void*)stats, num_runs, sizeof(t_mep_single_run_statistics), test_error_comparator_descending);
 }
 //---------------------------------------------------------------------------
-t_mep_single_run_statistics *t_mep_all_runs_statistics::get_stat_ptr(unsigned int index) const
+t_mep_single_run_statistics *t_mep_all_runs_statistics::get_stat_ptr(unsigned int run_index) const
 {
-	return &stats[index];
+	return &stats[run_index];
 }
 //---------------------------------------------------------------------------
 void t_mep_all_runs_statistics::delete_memory(void)
