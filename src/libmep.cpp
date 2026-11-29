@@ -349,7 +349,8 @@ int t_mep::start(f_on_progress on_generation,
 //---------------------------------------------------------------------------
 void t_mep::evolve_one_subpopulation_for_one_generation(
 		unsigned int* current_subpop_index,
-		std::mutex * mutex, t_sub_population * sub_populations,
+		std::mutex * mutex, 
+		t_sub_population * sub_populations,
 		int generation_index, bool recompute_fitness_due_to_change_of_subset,
 		double** eval_double, long long** eval_long,
 		s_value_class * tmp_value_class,
@@ -372,8 +373,8 @@ void t_mep::evolve_one_subpopulation_for_one_generation(
 			t_sub_population* a_sub_population = &sub_populations[pop_index];
 
 			if (generation_index == 0) { // first generation; generate random
-				for (unsigned int j = 0; j < subpopulation_size; j++)
-					population[pop_index].individuals[j].generate_random(
+				for (unsigned int i = 0; i < subpopulation_size; i++)
+					population[pop_index].individuals[i].generate_random(
 							mep_parameters, mep_constants,
 							actual_operators, num_selected_operators,
 							actual_enabled_variables, num_actual_variables,
@@ -390,11 +391,10 @@ void t_mep::evolve_one_subpopulation_for_one_generation(
 						cached_threashold, tmp_value_class,
 						num_actual_variables, actual_enabled_variables,
 						eval_double, eval_long,
-																		 gene_used_for_output,
+						gene_used_for_output,
                         seeds[pop_index]);
 				//sort_by_fitness(pop[pop_index]);
-				a_sub_population->compute_index_of_the_worst(subpopulation_size,
-															 mep_parameters.get_precision());
+				a_sub_population->compute_index_of_the_worst(subpopulation_size, mep_parameters.get_precision());
 			}// end if generation == 0
 			else {// other generations after the first one
 				if (recompute_fitness_due_to_change_of_subset) {
@@ -405,9 +405,9 @@ void t_mep::evolve_one_subpopulation_for_one_generation(
 							random_subset_indexes, random_subset_selection_size,
 							cached_eval_variables_matrix_double,
 							cached_eval_variables_matrix_long_long,
-						cached_sum_of_errors_for_variables,
+							cached_sum_of_errors_for_variables,
 							cached_threashold,
-							 tmp_value_class,
+							tmp_value_class,
 							num_actual_variables, actual_enabled_variables,
 							eval_double, eval_long, gene_used_for_output,
 																			 seeds[pop_index]);
@@ -435,7 +435,7 @@ void t_mep::evolve_one_subpopulation_for_one_generation(
 								mep_constants, seeds[pop_index]);
 					}
 					else {
-						// cannot do swap pointers here!
+						// cannot do swap pointers here because the offspring are subject to mutation!
 
 						a_sub_population->offspring1 = a_sub_population->individuals[r1];
 						a_sub_population->offspring2 = a_sub_population->individuals[r2];
@@ -446,28 +446,28 @@ void t_mep::evolve_one_subpopulation_for_one_generation(
 							actual_enabled_variables, num_actual_variables, seeds[pop_index]);
 
 					a_sub_population->offspring1.compute_fitness(training_data, training_data_ts,
-						random_subset_indexes, random_subset_selection_size,
-						cached_eval_variables_matrix_double,
-								cached_eval_variables_matrix_long_long,
-								cached_sum_of_errors_for_variables,
-						cached_threashold, tmp_value_class,
-						num_actual_variables, actual_enabled_variables,
-						eval_double, eval_long, gene_used_for_output,
+									random_subset_indexes, random_subset_selection_size,
+									cached_eval_variables_matrix_double,
+									cached_eval_variables_matrix_long_long,
+									cached_sum_of_errors_for_variables,
+									cached_threashold, tmp_value_class,
+									num_actual_variables, actual_enabled_variables,
+									eval_double, eval_long, gene_used_for_output,
 									seeds[pop_index]);
 
 					a_sub_population->offspring2.mutation(mep_parameters,
-							mep_constants, actual_operators, num_selected_operators,
-							actual_enabled_variables, num_actual_variables,
+								mep_constants, actual_operators, num_selected_operators,
+								actual_enabled_variables, num_actual_variables,
 										seeds[pop_index]);
 
 					a_sub_population->offspring2.compute_fitness(training_data, training_data_ts,
-						random_subset_indexes, random_subset_selection_size,
-						cached_eval_variables_matrix_double,
+										random_subset_indexes, random_subset_selection_size,
+										cached_eval_variables_matrix_double,
 										cached_eval_variables_matrix_long_long,
 										cached_sum_of_errors_for_variables,
-						cached_threashold, tmp_value_class,
-						num_actual_variables, actual_enabled_variables,
-						eval_double, eval_long, gene_used_for_output,
+										cached_threashold, tmp_value_class,
+										num_actual_variables, actual_enabled_variables,
+										eval_double, eval_long, gene_used_for_output,
 										seeds[pop_index]);
 
 					if (a_sub_population->offspring1.compare(a_sub_population->offspring2, mep_parameters.get_precision()) < 0) {   // the best offspring replaces the worst a_chromosome in the population
@@ -495,12 +495,13 @@ void t_mep::evolve_one_subpopulation_for_one_generation(
 }
 //-----------------------------------------------------------------------
 bool t_mep::start_steady_state(unsigned int run_index,
-							   t_seed * seeds,
-							   double*** eval_double,
-							   long long*** eval_long,
-		s_value_class * *array_value_class,
-							   char** gene_used_for_output,
-		f_on_progress on_generation, f_on_progress /*on_new_evaluation*/)       // Steady-State MEP
+								t_seed * seeds,
+								double*** eval_double,
+								long long*** eval_long,
+								s_value_class * *array_value_class,
+								char** gene_used_for_output,
+								f_on_progress on_generation, 
+								f_on_progress /*on_new_evaluation*/)       // Steady-State MEP
 {
 	std::chrono::time_point<std::chrono::system_clock> start, end;
 	start = std::chrono::system_clock::now();
@@ -536,16 +537,16 @@ bool t_mep::start_steady_state(unsigned int run_index,
 				recompute_fitness_due_to_change_of_subset = generation_index == 0;
 			else
 				recompute_fitness_due_to_change_of_subset = num_generations_for_which_random_subset_is_kept_fixed_counter == 0;
-			mep_threads[t] = std::thread(&t_mep::evolve_one_subpopulation_for_one_generation,
+				mep_threads[t] = std::thread(&t_mep::evolve_one_subpopulation_for_one_generation,
 												this, &current_subpop_index, &mutex,
-										 population,
+										population,
 										generation_index,
-										 recompute_fitness_due_to_change_of_subset,
-										 eval_double?eval_double[t]:NULL,
-										 eval_long?eval_long[t]:NULL,
-										 array_value_class[t],
-										 gene_used_for_output[t],
-										 seeds);
+										recompute_fitness_due_to_change_of_subset,
+										eval_double?eval_double[t]:NULL,
+										eval_long?eval_long[t]:NULL,
+										array_value_class[t],
+										gene_used_for_output[t],
+										seeds);
 		}
 
 		for (unsigned int t = 0; t < mep_parameters.get_num_threads(); t++) {
@@ -1458,12 +1459,12 @@ bool t_mep::validate_project(char* error_message, size_t buffer_size)
 	if (mep_parameters.get_constants_probability() > 0) {
 		if (mep_constants.get_constants_type() == MEP_CONSTANTS_USER_DEFINED &&
 			!mep_constants.get_num_user_defined_constants()) {
-			strcpy(error_message, "If constant's type is user defined, you must enter some constants!");
+			strcpy(error_message, "If constant's type is USER DEFINED, you must enter some constants!");
 			return false;
 		}
 		if (mep_constants.get_constants_type() == MEP_CONSTANTS_AUTOMATIC &&
 			!mep_constants.get_num_automatic_constants()) {
-			strcpy(error_message, "If constant's type is program generated, you must set the number of constants to a value greater than 0!");
+			strcpy(error_message, "If constant's type is AUTOMATIC, you must set the number of constants to a value greater than 0!");
 			return false;
 		}
 
