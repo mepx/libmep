@@ -26,7 +26,6 @@ private:
 	long long *constants_long_long;
 
 	unsigned int constants_type;
-	bool constants_can_evolve;
 	bool constants_can_evolve_outside_initial_interval;
 	
 	double constants_mutation_max_deviation_double;
@@ -68,9 +67,6 @@ public:
 	// 1- AUTOMATIC_CONSTANTS
 	unsigned int get_constants_type(void) const;
 
-	// returns true if the constants can evolve
-	bool get_constants_can_evolve(void) const;
-
 	// returns true if the constants can evolve outside interval
 	bool get_constants_can_evolve_outside_initial_interval(void) const;
 
@@ -100,9 +96,6 @@ public:
 	// 0 - USER_DEFINED_CONSTANTS
 	// 1- AUTOMATIC_CONSTANTS
 	void set_constants_type(unsigned int value);
-
-	// sets if the constants can evolve
-	void set_constants_can_evolve(bool value);
 
 	// sets if the constants can evolve outside initial interval
 	void set_constants_can_evolve_outside_initial_interval(bool value);

@@ -53,7 +53,6 @@ void t_mep_constants::init(void)
 	constants_long_long = NULL;
 
 	constants_type = MEP_CONSTANTS_AUTOMATIC; // automatically generated
-	constants_can_evolve = true;
 	constants_mutation_max_deviation_double = 1;
 	constants_mutation_max_deviation_long_long = 1;
 	constants_can_evolve_outside_initial_interval = false;
@@ -150,11 +149,6 @@ void t_mep_constants::to_xml_node(pugi::xml_node parent)
 			delete[] tmp_cst_str;
 		}
 	}
-
-	node = parent.append_child("evolve");
-	data = node.append_child(pugi::node_pcdata);
-	snprintf(tmp_str, 100, "%d", constants_can_evolve);
-	data.set_value(tmp_str);
 
 	node = parent.append_child("can_evolve_outside_initial_interval");
 	data = node.append_child(pugi::node_pcdata);
@@ -292,20 +286,10 @@ bool t_mep_constants::from_xml_node(pugi::xml_node parent)
 			num_user_defined_constants = 0;
 	}
 
-	node = parent.child("evolve");
+	node = parent.child("can_evolve_outside_initial_interval");
 	if (node) {
-		const char *value_as_cstring = node.child_value();
-		constants_can_evolve = (bool)atoi(value_as_cstring);
-	}
-
-	if (constants_can_evolve) {
-		node = parent.child("can_evolve_outside_initial_interval");
-		if (node) {
-			const char* value_as_cstring = node.child_value();
-			constants_can_evolve_outside_initial_interval = (bool)atoi(value_as_cstring);
-		}
-		else
-			constants_can_evolve_outside_initial_interval = false;
+		const char* value_as_cstring = node.child_value();
+		constants_can_evolve_outside_initial_interval = (bool)atoi(value_as_cstring);
 	}
 	else
 		constants_can_evolve_outside_initial_interval = false;
@@ -357,11 +341,6 @@ long long t_mep_constants::get_constants_long_long(unsigned int index) const
 unsigned int t_mep_constants::get_constants_type(void)const
 {
 	return constants_type;
-}
-//---------------------------------------------------------------------------
-bool t_mep_constants::get_constants_can_evolve(void)const
-{
-	return constants_can_evolve;
 }
 //---------------------------------------------------------------------------
 double t_mep_constants::get_constants_mutation_max_deviation_double(void)const
@@ -453,12 +432,6 @@ void t_mep_constants::set_constants_type(unsigned int value)
 	modified = true;
 }
 //---------------------------------------------------------------------------
-void t_mep_constants::set_constants_can_evolve(bool value)
-{
-	constants_can_evolve = value;
-	modified = true;
-}
-//---------------------------------------------------------------------------
 void t_mep_constants::set_constants_mutation_max_deviation_double(double value)
 {
 	constants_mutation_max_deviation_double = value;
@@ -505,9 +478,6 @@ bool t_mep_constants::operator==(const t_mep_constants &other) const
 
 	if (constants_type != other.constants_type)
 		return false;
-
-    if (constants_can_evolve != other.constants_can_evolve)
-        return false;
 
 	if (constants_can_evolve_outside_initial_interval != other.constants_can_evolve_outside_initial_interval)
 		return false;
