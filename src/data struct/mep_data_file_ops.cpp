@@ -129,7 +129,8 @@ bool t_mep_data::from_one_of_m_format(const char* filename, unsigned int given_n
 //-----------------------------------------------------------------
 bool t_mep_data::from_tabular_file(const char* filename,
 							   char _list_separator,
-							   char _decimal_separator)
+							   char _decimal_separator,
+								int max_num_rows)
 {
 	FILE* f = NULL;
 #ifdef _WIN32
@@ -166,7 +167,7 @@ bool t_mep_data::from_tabular_file(const char* filename,
 
 	data_type = MEP_DATA_STRING;
 
-	get_csv_info_from_file(f, list_separator, this);
+	get_csv_info_from_file(f, list_separator, this, max_num_rows);
 
 	fclose(f);
 
@@ -181,7 +182,7 @@ bool t_mep_data::from_tabular_file(const char* filename,
 	return true;
 }
 //-----------------------------------------------------------------
-bool t_mep_data::from_tabular_file_no_conversion(const char* filename, char _list_separator)
+bool t_mep_data::from_tabular_file_no_conversion(const char* filename, char _list_separator, int max_num_rows)
 {
 	FILE* f = NULL;
 #ifdef _WIN32
@@ -207,7 +208,7 @@ bool t_mep_data::from_tabular_file_no_conversion(const char* filename, char _lis
 
 	data_type = MEP_DATA_STRING;
 
-	get_csv_info_from_file(f, list_separator, this);
+	get_csv_info_from_file(f, list_separator, this, max_num_rows);
 
 	fclose(f);
 
