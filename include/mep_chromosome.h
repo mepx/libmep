@@ -191,8 +191,14 @@ public:
 
 	void clear(void);
 	
-	// set the operator inside a gene
+	// set the operator inside a gene; this should be used for debug purposes
 	void set_gene_operation(unsigned int gene_index, int new_operation);
+	// set the operator inside a gene; this should be used for debug purposes
+	void set_gene(unsigned int gene_index, int new_operation, int addr1, int addr2, int addr3, int addr4);
+	
+//	this should be used for debug purposes
+	void set_index_best_genes(unsigned int* _index_best_genes);
+
 
 	// converts the MEP program into a C program
 	// a row of data is also required because the main C program will also contain an example on how to run the obtained program

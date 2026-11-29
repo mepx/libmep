@@ -49,7 +49,7 @@ t_mep_chromosome::t_mep_chromosome()
 void t_mep_chromosome::allocate_memory(unsigned int _code_length,
 									   unsigned int num_vars,
 									   bool use_constants,
-									   const t_mep_constants *  constants,
+									   const t_mep_constants *constants,
 									   unsigned int _num_program_outputs,
 									   unsigned int _num_classes,
 									   unsigned int _problem_type,
@@ -75,22 +75,34 @@ void t_mep_chromosome::allocate_memory(unsigned int _code_length,
 		if (constants->get_constants_type() == MEP_CONSTANTS_USER_DEFINED) {
 			num_constants = constants->get_num_user_defined_constants();
 			if (num_constants){
-				if (data_type == MEP_DATA_DOUBLE)
+				if (data_type == MEP_DATA_DOUBLE){
 					real_constants = new double[num_constants];
+					for (unsigned int i = 0; i <num_constants; i++)
+						real_constants[i] = constants->get_constants_double(i);
+				}
 				else{
-					if (data_type == MEP_DATA_LONG_LONG)
+					if (data_type == MEP_DATA_LONG_LONG){
 						long_constants = new long long [num_constants];
+						for (unsigned int i = 0; i <num_constants; i++)
+							long_constants[i] = constants->get_constants_long_long(i);
+					}
 				}
 			}
 		}
 		else {// automatic constants
 			num_constants = constants->get_num_automatic_constants();
 			if (num_constants){
-				if (data_type == MEP_DATA_DOUBLE)
+				if (data_type == MEP_DATA_DOUBLE){
 					real_constants = new double[num_constants];
+					for (unsigned int i = 0; i <num_constants; i++)
+						real_constants[i] = 0; // these are NOT initialized yet
+				}
 				else{
-					if (data_type == MEP_DATA_LONG_LONG)
+					if (data_type == MEP_DATA_LONG_LONG){
 						long_constants = new long long [num_constants];
+						for (unsigned int i = 0; i <num_constants; i++)
+							long_constants[i] = 0; // these are NOT initialized yet
+					}
 				}
 			}
 		}
@@ -434,13 +446,14 @@ int t_mep_chromosome::compare(const t_mep_chromosome &other, double precision)
 void t_mep_chromosome::generate_random(const t_mep_parameters &parameters,
 		const t_mep_constants & mep_constants,
 		const int *actual_operators, unsigned int num_actual_operators,
-	const unsigned int *actual_variables, unsigned int num_actual_variables,
+		const unsigned int *actual_variables, unsigned int num_actual_variables,
 									   t_seed& seed)
 // randomly initializes the individuals
 {
 	// I have to generate the constants for this individuals
-	if (parameters.get_constants_probability() > 1E-6) {
+	if (parameters.get_constants_probability() > 1E-6){
 		if (mep_constants.get_constants_type() == MEP_CONSTANTS_USER_DEFINED) {
+			// just copy
 			if (data_type == MEP_DATA_LONG_LONG)
 				for (unsigned int c = 0; c < num_constants; c++)
 					long_constants[c] = mep_constants.get_constants_long_long(c);
@@ -449,20 +462,22 @@ void t_mep_chromosome::generate_random(const t_mep_parameters &parameters,
 					real_constants[c] = mep_constants.get_constants_double(c);
 		}
 		else {// automatic constants
+			// generate random
 			if (data_type == MEP_DATA_LONG_LONG){
 				for (unsigned int c = 0; c < num_constants; c++)
 					long_constants[c] = mep_long_long_rand(seed,
-												  mep_constants.get_min_constants_interval_long_long(),
-											mep_constants.get_max_constants_interval_long_long() + 1);
+													mep_constants.get_min_constants_interval_long_long(),
+													mep_constants.get_max_constants_interval_long_long() + 1);
 			}
 			else
 				for (unsigned int c = 0; c < num_constants; c++)
 					real_constants[c] = mep_real_rand(seed,
-												  mep_constants.get_min_constants_interval_double(),
-											mep_constants.get_max_constants_interval_double());
+													mep_constants.get_min_constants_interval_double(),
+													mep_constants.get_max_constants_interval_double());
 		}
 	}
-
+	// now I generate the individual itself
+	// first gene
 	double sum = parameters.get_variables_probability() + parameters.get_constants_probability();
 	double p = mep_real_rand(seed, 0, sum);
 
@@ -470,8 +485,8 @@ void t_mep_chromosome::generate_random(const t_mep_parameters &parameters,
 		prg[0].op = (int)actual_variables[mep_unsigned_int_rand(seed, 0, num_actual_variables)];
 	else
 		prg[0].op = (int)num_total_variables + (int)mep_unsigned_int_rand(seed, 0, num_constants);
-
-	for (unsigned int i = 1; i < parameters.get_code_length(); i++) {
+	// all other genes
+	for (unsigned int i = 1; i < parameters.get_code_length(); i++){
 		p = mep_real_01_rand(seed);
 
 		if (p <= parameters.get_operators_probability())
@@ -490,14 +505,15 @@ void t_mep_chromosome::generate_random(const t_mep_parameters &parameters,
 }
 //---------------------------------------------------------------------------
 void t_mep_chromosome::mutation(const t_mep_parameters &parameters, 
-	const t_mep_constants & mep_constants,
-	const int *actual_operators, unsigned int num_actual_operators,
-	const unsigned int *actual_variables, unsigned int num_actual_variables,
-	t_seed& seed)
+		const t_mep_constants & mep_constants,
+		const int *actual_operators, unsigned int num_actual_operators,
+		const unsigned int *actual_variables, unsigned int num_actual_variables,
+		t_seed& seed)
 // mutate the individual
 {
 
 	// mutate each symbol with the same pm probability
+	// 
 	// mutate the first instruction
 	double pm = parameters.get_mutation_probability();
 	double p = mep_real_01_rand(seed);
@@ -512,7 +528,8 @@ void t_mep_chromosome::mutation(const t_mep_parameters &parameters,
 	}
 	// mutate the other instructions
 	for (unsigned int i = 1; i < code_length; i++) {
-		p = mep_real_01_rand(seed);      // mutate the operator
+		// mutate the operator
+		p = mep_real_01_rand(seed);      
 		if (p < pm) {
 			double q = mep_real_01_rand(seed);
 
@@ -524,7 +541,7 @@ void t_mep_chromosome::mutation(const t_mep_parameters &parameters,
 				else
 					prg[i].op = (int)num_total_variables + (int)mep_unsigned_int_rand(seed, 0, num_constants);
 		}
-
+		// mutate addresses
 		p = mep_real_01_rand(seed);      // mutate the first address  (adr1)
 		if (p < pm)
 			prg[i].addr[0] = mep_unsigned_int_rand(seed, 0, i);
@@ -539,17 +556,20 @@ void t_mep_chromosome::mutation(const t_mep_parameters &parameters,
 		if (p < pm)
 			prg[i].addr[3] = mep_unsigned_int_rand(seed, 0, i);
 	}
-	// lets see if I can evolve constants
 
-	if (mep_constants.get_constants_can_evolve() && 
-		mep_constants.get_constants_type() == MEP_CONSTANTS_AUTOMATIC){
-		if (data_type == MEP_DATA_LONG_LONG)
+	// mutate constants
+
+	if (mep_constants.get_constants_type() != MEP_CONSTANTS_AUTOMATIC)
+		return;
+
+	if (data_type == MEP_DATA_LONG_LONG)
 		for (unsigned int c = 0; c < num_constants; c++) {
 			p = mep_real_01_rand(seed);      // mutate the operator
-			long long tmp_cst_d = mep_long_long_rand(seed, 0,
-													 mep_constants.get_constants_mutation_max_deviation_long_long() + 1);
 			
 			if (p < pm) {
+				long long tmp_cst_d = mep_long_long_rand(seed, 0,
+					mep_constants.get_constants_mutation_max_deviation_long_long() + 1);
+
 				if (mep_int_01_rand(seed)) {// coin
 					if (mep_constants.get_constants_can_evolve_outside_initial_interval())
 						long_constants[c] += tmp_cst_d;
@@ -564,33 +584,32 @@ void t_mep_chromosome::mutation(const t_mep_parameters &parameters,
 						if (long_constants[c] - tmp_cst_d >= mep_constants.get_min_constants_interval_long_long())
 							long_constants[c] -= tmp_cst_d;
 				}
-				break;// 1 mutation for constants only??
+				//break;// 1 mutation for constants only??
 			}
 		}
-		else// it is double
-			for (unsigned int c = 0; c < num_constants; c++) {
-				p = mep_real_01_rand(seed);      // mutate the operator
-				double tmp_cst_d = mep_real_rand(seed, 0, mep_constants.get_constants_mutation_max_deviation_double());
+	else// it is double
+		for (unsigned int c = 0; c < num_constants; c++) {
+			p = mep_real_01_rand(seed);      // mutate the operator
 				
-				if (p < pm) {
-					if (mep_int_01_rand(seed)) {// coin
-						if (mep_constants.get_constants_can_evolve_outside_initial_interval())
+			if (p < pm) {
+				double tmp_cst_d = mep_real_rand(seed, 0, mep_constants.get_constants_mutation_max_deviation_double());
+				if (mep_int_01_rand(seed)) {// coin
+					if (mep_constants.get_constants_can_evolve_outside_initial_interval())
+						real_constants[c] += tmp_cst_d;
+					else
+						if (real_constants[c] + tmp_cst_d <= mep_constants.get_max_constants_interval_double())
 							real_constants[c] += tmp_cst_d;
-						else
-							if (real_constants[c] + tmp_cst_d <= mep_constants.get_max_constants_interval_double())
-								real_constants[c] += tmp_cst_d;
-					}
-					else {
-						if (mep_constants.get_constants_can_evolve_outside_initial_interval())
-							real_constants[c] -= tmp_cst_d;
-						else
-							if (real_constants[c] - tmp_cst_d >= mep_constants.get_min_constants_interval_double())
-								real_constants[c] -= tmp_cst_d;
-					}
-					break;// 1 mutation for constants only??
 				}
+				else {
+					if (mep_constants.get_constants_can_evolve_outside_initial_interval())
+						real_constants[c] -= tmp_cst_d;
+					else
+						if (real_constants[c] - tmp_cst_d >= mep_constants.get_min_constants_interval_double())
+							real_constants[c] -= tmp_cst_d;
+				}
+				//break;// 1 mutation for constants only??
 			}
-	}
+		}
 }
 //---------------------------------------------------------------------------
 void t_mep_chromosome::one_cut_point_crossover(const t_mep_chromosome &parent2,
@@ -614,8 +633,10 @@ void t_mep_chromosome::one_cut_point_crossover(const t_mep_chromosome &parent2,
 		offspring2.prg[i] = prg[i];
 	}
 
-	if (num_constants && mep_constants.get_constants_can_evolve() &&
-			mep_constants.get_constants_type() == MEP_CONSTANTS_AUTOMATIC) {
+	if (num_constants == 0)
+		return;
+
+	if (mep_constants.get_constants_type() == MEP_CONSTANTS_AUTOMATIC) {
 		pct = 1 + mep_unsigned_int_rand(seed, 0, num_constants - 1);
 		
 		if (data_type == MEP_DATA_LONG_LONG){
@@ -639,7 +660,21 @@ void t_mep_chromosome::one_cut_point_crossover(const t_mep_chromosome &parent2,
 			}
 		}
 	}
-
+	else {
+		// cannot evolve ... I copy from parent 1 to offspring 1, 2 to 2
+		if (data_type == MEP_DATA_LONG_LONG) {
+			for (unsigned int c = 0; c < num_constants; c++) {
+				offspring1.long_constants[c] = long_constants[c];
+				offspring2.long_constants[c] = parent2.long_constants[c];
+			}
+		}
+		else {// double
+			for (unsigned int c = 0; c < num_constants; c++) {
+				offspring1.real_constants[c] = real_constants[c];
+				offspring2.real_constants[c] = parent2.real_constants[c];
+			}
+		}
+	}
 }
 //---------------------------------------------------------------------------
 void t_mep_chromosome::uniform_crossover(
@@ -664,15 +699,42 @@ void t_mep_chromosome::uniform_crossover(
 			offspring2.prg[i] = prg[i];
 		}
 
-    if (mep_constants.get_constants_can_evolve() &&
-		mep_constants.get_constants_type() == MEP_CONSTANTS_AUTOMATIC){
-		if (data_type == MEP_DATA_LONG_LONG){
+	if (num_constants == 0)
+		return;
+
+	if (mep_constants.get_constants_type() == MEP_CONSTANTS_AUTOMATIC) {
+		if (data_type == MEP_DATA_LONG_LONG) {
+			for (unsigned int c = 0; c < num_constants; c++) 
+				if (mep_int_01_rand(seed)) {
+					offspring1.long_constants[c] = long_constants[c];
+					offspring2.long_constants[c] = parent2.long_constants[c];
+				}
+				else {
+					offspring2.long_constants[c] = long_constants[c];
+					offspring1.long_constants[c] = parent2.long_constants[c];
+				}
+		}
+		else {// double
+			for (unsigned int c = 0; c < num_constants; c++)
+				if (mep_int_01_rand(seed)) {
+					offspring1.real_constants[c] = real_constants[c];
+					offspring2.real_constants[c] = parent2.real_constants[c];
+				}
+				else {
+					offspring2.real_constants[c] = real_constants[c];
+					offspring1.real_constants[c] = parent2.real_constants[c];
+				}
+		}
+	}
+	else{
+		// cannot evolve ... I copy from parent 1 to offspring 1, 2 to 2
+		if (data_type == MEP_DATA_LONG_LONG) {
 			for (unsigned int c = 0; c < num_constants; c++) {
 				offspring1.long_constants[c] = long_constants[c];
 				offspring2.long_constants[c] = parent2.long_constants[c];
 			}
 		}
-		else{// double
+		else {// double
 			for (unsigned int c = 0; c < num_constants; c++) {
 				offspring1.real_constants[c] = real_constants[c];
 				offspring2.real_constants[c] = parent2.real_constants[c];
@@ -775,6 +837,28 @@ void t_mep_chromosome::set_gene_operation(unsigned int gene_index, int new_opera
 		prg[gene_index].op = new_operation;
 }
 //---------------------------------------------------------------------------
+void t_mep_chromosome::set_gene(unsigned int gene_index, int new_operation, int addr1, int addr2, int addr3, int addr4)
+{
+	if (prg) {
+		prg[gene_index].op = new_operation;
+		prg[gene_index].addr[0] = addr1;
+		prg[gene_index].addr[1] = addr2;
+		prg[gene_index].addr[2] = addr3;
+		prg[gene_index].addr[3] = addr4;
+	}
+}
+//---------------------------------------------------------------------------
+void t_mep_chromosome::set_index_best_genes(unsigned int* _index_best_genes)
+{
+	max_index_best_genes = 0;
+	for (unsigned int i = 0; i < num_program_outputs; i++){
+		index_best_genes[i] = _index_best_genes[i];
+		if (max_index_best_genes < index_best_genes[i])
+			max_index_best_genes = index_best_genes[i];
+	}
+}
+//---------------------------------------------------------------------------
+
 double t_mep_chromosome::get_num_incorrectly_classified(void) const
 {
 	return num_incorrectly_classified;
