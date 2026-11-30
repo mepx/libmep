@@ -318,7 +318,7 @@ int t_mep::start(f_on_progress on_generation,
 			break;
 	}
 
-	statistics.compute_mean_stddev(
+	statistics.compute_best_mean_stddev(
 			mep_parameters.get_use_validation_data() &&
 			(validation_data.get_num_rows() > 0),
 			(test_data.get_num_rows() > 0) &&

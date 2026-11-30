@@ -137,8 +137,10 @@ public:
 	bool to_tabular_file(const char *file_name, char ListSeparator) const;
 	bool to_tabular_open_file(FILE* f, char _list_separator) const;
 	
-	// loads the data from a csv file
+	// loads the data from a csv file; max_num_rows must be set to 0 to load all rows
 	bool from_tabular_file(const char* file_name, char _list_separator, char _decimal_separator, int max_num_rows);
+	
+	// loads the data from a csv file; max_num_rows must be set to 0 to load all rows
 	bool from_tabular_file_no_conversion(const char* filename, char _list_separator, int max_num_rows);
 
 	// transform string values to real values

@@ -56,6 +56,7 @@ private:
 	double stddev_training_error, stddev_validation_error, stddev_test_error;
 	double mean_training_error, mean_validation_error, mean_test_error;
 	double best_training_error, best_validation_error, best_test_error;
+	int run_index_best_training, run_index_best_validation, run_index_best_test, run_index_best_time, run_index_best_length;
 	
 	double best_runtime, mean_runtime, stddev_runtime;
 
@@ -77,7 +78,12 @@ public:
 
 	t_mep_single_run_statistics *get_stat_ptr(unsigned int run_index)  const;
 
-	void get_best_error(double &training, double &validation, double &test, double &running_time, int &num_utilized_instructions) const;
+	void get_best_error(double &training, int &run_index_training,
+						double &validation, int &run_index_validation,
+						double &test, int &run_index_test,
+						double &running_time, int &run_index_time,
+						int &num_utilized_instructions, int &run_index_length) const;
+	
 	void get_mean_error(double &training, double &validation, double &test, double &running_time, double &num_utilized_instructions) const;
 	void get_sttdev_error(double &training, double &validation, double &test, double &running_time, double &num_utilized_instructions) const;
 

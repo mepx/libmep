@@ -499,6 +499,9 @@ void t_mep_all_runs_statistics::compute_best_mean_stddev(
 	stddev_training_error = stddev_validation_error = stddev_test_error = -1;
 	mean_training_error = mean_validation_error = mean_test_error = -1;
 	best_training_error = best_validation_error = best_test_error = -1;
+	
+	run_index_best_training = run_index_best_validation = run_index_best_test = run_index_best_length = run_index_best_time = 0;
+
 
 	stddev_runtime = 0;
 	mean_runtime = 0;
@@ -544,26 +547,36 @@ void t_mep_all_runs_statistics::compute_best_mean_stddev(
 	
 	for (unsigned int r = 1; r < num_runs; r++) {
 		mean_training_error += stats[r].best_training_error[stats[r].last_generation];
-		if (best_training_error > stats[r].best_training_error[stats[r].last_generation])
+		if (best_training_error > stats[r].best_training_error[stats[r].last_generation]){
 			best_training_error = stats[r].best_training_error[stats[r].last_generation];
+			run_index_best_training = r;
+		}
 		
 		mean_code_length += stats[r].best_program.get_num_utilized_genes();
-		if (best_code_length > stats[r].best_program.get_num_utilized_genes())
+		if (best_code_length > stats[r].best_program.get_num_utilized_genes()){
 			best_code_length = stats[r].best_program.get_num_utilized_genes();
+			run_index_best_length = r;
+		}
 			
 		if (compute_on_validation) {
 			mean_validation_error += stats[r].best_validation_error;
-			if (best_validation_error > stats[r].best_validation_error)
+			if (best_validation_error > stats[r].best_validation_error){
 				best_validation_error = stats[r].best_validation_error;
+				run_index_best_validation = r;
+			}
 		}
 		if (compute_on_test) {
 			mean_test_error += stats[r].test_error;
-			if (best_test_error > stats[r].test_error)
+			if (best_test_error > stats[r].test_error){
 				best_test_error = stats[r].test_error;
+				run_index_best_test = r;
+			}
 		}
 
-		if (best_runtime > stats[r].running_time)
+		if (best_runtime > stats[r].running_time){
 			best_runtime = stats[r].running_time;
+			run_index_best_time = r;
+		}
 
 		mean_runtime += stats[r].running_time;
 	}
@@ -689,17 +702,26 @@ void t_mep_all_runs_statistics::get_sttdev_error(double &training,
 	code_length = stddev_code_length;
 }
 //---------------------------------------------------------------------------
-void t_mep_all_runs_statistics::get_best_error(double &training,
-											   double &validation,
-											   double &test,
-											   double &running_time,
-											   int& code_length) const
+void t_mep_all_runs_statistics::get_best_error(double &training, int &run_index_training,
+											   double &validation, int &run_index_validation,
+											   double &test, int &run_index_test,
+											   double &running_time, int &run_index_time,
+											   int &code_length, int &run_index_length) const
 {
 	training = best_training_error;
+	run_index_training = run_index_best_training;
+	
 	validation = best_validation_error;
+	run_index_validation = run_index_best_validation;
+
 	test = best_test_error;
+	run_index_test = run_index_best_test;
+
 	running_time = best_runtime;
+	run_index_time = run_index_best_time;
+
 	code_length = best_code_length;
+	run_index_length = run_index_best_training;
 }
 //---------------------------------------------------------------------------
 void t_mep_all_runs_statistics::get_mean_num_incorrect(double &training,
