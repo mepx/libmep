@@ -4,7 +4,7 @@
 // https://mepx.org
 // https://github.com/mepx
 // License: MIT
-// last update on 2024.4.21
+// last update on 2026.11.30
 //-----------------------------------------------------------------
 #include "libmep.h"
 //-----------------------------------------------------------------
@@ -29,7 +29,7 @@ int main(void)
 	printf("Loading data ...\n");
 	// sample input file taken from the https://github.com/mepx/libmep/tree/master/data folder
 	//if (!training_data->from_csv_file("cancer1.csv", ' ', '.')) {
-	if (!training_data->from_tabular_file("cancer1_output1-1.csv", ';', '.')) {
+	if (!training_data->from_tabular_file("cancer1_output1-1.csv", ';', '.', 0)) {
 		printf("Cannot load training data! Please make sure that the path to file is correct!\n");
 		printf("Press Enter...");
 		getchar();

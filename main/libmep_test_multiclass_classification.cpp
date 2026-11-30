@@ -4,7 +4,7 @@
 // https://mepx.org
 // https://github.com/mepx
 // License: MIT
-// last update on: 2024.04.21.0
+// last update on: 2026.11.30.0
 //-----------------------------------------------------------------
 #include "libmep.h"
 //-----------------------------------------------------------------
@@ -29,7 +29,7 @@ int main(void)
 
 	printf("Loading data ...\n");
 	// sample input file taken from the https://github.com/mepx/libmep/tree/master/data folder
-	if (!training_data->from_tabular_file("iris.txt", ' ', '.')) {
+	if (!training_data->from_tabular_file("iris.txt", ' ', '.', 0)) {
 		printf("Cannot load training data! Please make sure that the path to file is correct!\n");
 		printf("Press Enter...");
 		getchar();
@@ -75,7 +75,6 @@ int main(void)
 	mep_constants->set_num_automatic_constants(5); // 5 constants
 	mep_constants->set_min_constants_interval_double(0);
 	mep_constants->set_max_constants_interval_double(1);
-	mep_constants->set_constants_can_evolve(1);
 
 	printf("Evolving ... \n");
 	generation_index = 0;

@@ -8,7 +8,7 @@
 // https://mepx.org
 // https://github.com/mepx
 // License: MIT
-// last update on 2024.04.21
+// last update on 2026.11.30
 //-----------------------------------------------------------------
 #include "libmep.h"
 //-----------------------------------------------------------------
@@ -37,7 +37,7 @@ int main(void)
 
 // take the input data from the https://github.com/mepx/libmep/tree/master/data folder
 
-	if (!training_data->from_tabular_file("data/fibonacci.txt", ' ', '.')) {
+	if (!training_data->from_tabular_file("data/fibonacci.txt", ' ', '.', 0)) {
 		printf("Cannot load training data! Please make sure that the path to file is correct!");
 		printf("Press Enter...");
 		getchar();
@@ -76,7 +76,7 @@ int main(void)
 	printf("Program = \n%s\n", mep.program_as_C(0, 
 												true,
 												NULL, // no double data
-												training_data->get_data_matrix_as_long())
+												training_data->get_data_matrix_as_long_long())
 		);
 
 	// lets predict 10 future values

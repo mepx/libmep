@@ -7,7 +7,7 @@
 // https://mepx.org
 // https://github.com/mepx
 // License: MIT
-// last update on 2024.04.21.0
+// last update on 2026.11.30.0
 //-----------------------------------------------------------------
 #include "libmep.h"
 //-----------------------------------------------------------------
@@ -36,12 +36,11 @@ int main(void)
 	mep_constants->set_num_automatic_constants(5);
 	mep_constants->set_min_constants_interval_double(0);
 	mep_constants->set_max_constants_interval_double(1);
-	mep_constants->set_constants_can_evolve(true);
 	mep_constants->set_constants_mutation_max_deviation_double(1.0);
 
 // take the input data from the https://github.com/mepx/libmep/tree/master/data folder
 
-	if (!training_data->from_tabular_file("data/wage_growth.csv", ',', '.')) {
+	if (!training_data->from_tabular_file("data/wage_growth.csv", ',', '.', 0)) {
 		printf("Cannot load training data! Please make sure that the path to file is correct!");
 		printf("Press Enter...");
 		getchar();
