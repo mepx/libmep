@@ -23,6 +23,8 @@ void append_to_string(char* &Field, char Ch, size_t L, size_t &CAPACITY_L)
 	Field[L] = Ch;
 }
 //--------------------------------------------------------------------------
+//max_num_rows must be set to 0 to load all data
+
 bool get_csv_info_from_file(FILE* f,
 							const char list_separator,
 							t_setter_data_base* obj,
