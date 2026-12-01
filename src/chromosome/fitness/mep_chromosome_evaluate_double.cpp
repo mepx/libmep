@@ -22,130 +22,130 @@ bool t_mep_chromosome::evaluate(double *inputs,
 		errno = 0;
 		bool is_error_case = false;// division by zero, other errors
 		switch (prg[i].op) {
-		case  O_ADDITION:  // +
+		case  MEP_OP_ADDITION:  // +
 			eval_vect[i] = eval_vect[prg[i].addr[0]] + eval_vect[prg[i].addr[1]];
 			break;
-		case  O_SUBTRACTION:  // -
+		case  MEP_OP_SUBTRACTION:  // -
 			eval_vect[i] = eval_vect[prg[i].addr[0]] - eval_vect[prg[i].addr[1]];
 			break;
-		case  O_MULTIPLICATION:  // *
+		case  MEP_OP_MULTIPLICATION:  // *
 			eval_vect[i] = eval_vect[prg[i].addr[0]] * eval_vect[prg[i].addr[1]];
 			break;
-		case  O_DIVISION:  //  /
+		case  MEP_OP_DIVISION:  //  /
 			if (fabs(eval_vect[prg[i].addr[1]]) < MEP_DIVISION_PROTECT)
 				is_error_case = true;
 			else
 				eval_vect[i] = eval_vect[prg[i].addr[0]] / eval_vect[prg[i].addr[1]];
 			break;
-		case O_POWER:
+		case MEP_OP_POWER:
 			eval_vect[i] = pow(eval_vect[prg[i].addr[0]], eval_vect[prg[i].addr[1]]);
 			break;
-		case O_SQRT:
+		case MEP_OP_SQRT:
 			if (eval_vect[prg[i].addr[0]] <= 0)
 				is_error_case = true;
 			else
 				eval_vect[i] = sqrt(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_EXP:
+		case MEP_OP_EXP:
 			eval_vect[i] = exp(eval_vect[prg[i].addr[0]]);
 
 			break;
-		case O_POW10:
+		case MEP_OP_POW10:
 			eval_vect[i] = pow(10, eval_vect[prg[i].addr[0]]);
 			break;
-		case O_LN:
+		case MEP_OP_LN:
 			if (eval_vect[prg[i].addr[0]] <= 0)
 				is_error_case = true;
 			else                // an exception occured !!!
 				eval_vect[i] = log(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_LOG10:
+		case MEP_OP_LOG10:
 			if (eval_vect[prg[i].addr[0]] <= 0)
 				is_error_case = true;
 			else
 				eval_vect[i] = log10(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_LOG2:
+		case MEP_OP_LOG2:
 			if (eval_vect[prg[i].addr[0]] <= 0)
 				is_error_case = true;
 			else
 				eval_vect[i] = log2(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_FLOOR:
+		case MEP_OP_FLOOR:
 			eval_vect[i] = floor(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_CEIL:
+		case MEP_OP_CEIL:
 			eval_vect[i] = ceil(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_ABS:
+		case MEP_OP_ABS:
 			eval_vect[i] = fabs(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_INV:
+		case MEP_OP_INV:
 			if (fabs(eval_vect[prg[i].addr[0]]) < MEP_DIVISION_PROTECT)
 				is_error_case = true;
 			else
 				eval_vect[i] = 1 / eval_vect[prg[i].addr[0]];
 			break;
-		case O_NEGATE:
+		case MEP_OP_NEGATE:
 			eval_vect[i] = -eval_vect[prg[i].addr[0]];
 			break;
-		case O_X2:
+		case MEP_OP_X2:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] * eval_vect[prg[i].addr[0]];
 			break;
-		case O_MIN:
+		case MEP_OP_MIN:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] < eval_vect[prg[i].addr[1]] ? eval_vect[prg[i].addr[0]] : eval_vect[prg[i].addr[1]];
 			break;
-		case O_MAX:
+		case MEP_OP_MAX:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] > eval_vect[prg[i].addr[1]] ? eval_vect[prg[i].addr[0]] : eval_vect[prg[i].addr[1]];
 			break;
 
-		case O_SIN:
+		case MEP_OP_SIN:
 			eval_vect[i] = sin(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_COS:
+		case MEP_OP_COS:
 			eval_vect[i] = cos(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_TAN:
+		case MEP_OP_TAN:
 			eval_vect[i] = tan(eval_vect[prg[i].addr[0]]);
 			break;
 
-		case O_ASIN:
+		case MEP_OP_ASIN:
 			if (eval_vect[prg[i].addr[0]] < -1 || eval_vect[prg[i].addr[0]] > 1)
 				is_error_case = true;
 			else
 				eval_vect[i] = asin(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_ACOS:
+		case MEP_OP_ACOS:
 			if (eval_vect[prg[i].addr[0]] < -1 || eval_vect[prg[i].addr[0]] > 1)
 				is_error_case = true;
 			else
 				eval_vect[i] = acos(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_ATAN:
+		case MEP_OP_ATAN:
 			eval_vect[i] = atan(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_IFLZ:
+		case MEP_OP_IFLZ:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] < 0 ? eval_vect[prg[i].addr[1]] : eval_vect[prg[i].addr[2]];
 			break;
-		case O_IFALBCD:
+		case MEP_OP_IFALBCD:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] < eval_vect[prg[i].addr[1]] ? eval_vect[prg[i].addr[2]] : eval_vect[prg[i].addr[3]];
 			break;
-		case O_IF_A_OR_B_CD:
+		case MEP_OP_IF_A_OR_B_CD:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] < 0 || eval_vect[prg[i].addr[1]] < 0 ? eval_vect[prg[i].addr[2]] : eval_vect[prg[i].addr[3]];
 			break;
-		case O_IF_A_XOR_B_CD:
+		case MEP_OP_IF_A_XOR_B_CD:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] < 0 != eval_vect[prg[i].addr[1]] < 0 ? eval_vect[prg[i].addr[2]] : eval_vect[prg[i].addr[3]];
 			break;
-		case O_FMOD:
+		case MEP_OP_FMOD:
 			if (fabs(eval_vect[prg[i].addr[1]]) < MEP_DIVISION_PROTECT)
 				is_error_case = true;
 			else
 				eval_vect[i] = fmod(eval_vect[prg[i].addr[0]], eval_vect[prg[i].addr[1]]);
 			break;
-		case O_INPUTS_AVERAGE:
+		case MEP_OP_INPUTS_AVERAGE:
 			eval_vect[i] = 0;
 			break;
-		case O_NUM_INPUTS:
+		case MEP_OP_NUM_INPUTS:
 			eval_vect[i] = 0;
 			break;
 
@@ -187,121 +187,121 @@ bool t_mep_chromosome::get_first_max_index(double *inputs,
 		errno = 0;
 		bool is_error_case = false;// division by zero, other errors
 		switch (prg[i].op) {
-		case  O_ADDITION:  // +
+		case  MEP_OP_ADDITION:  // +
 			eval_vect[i] = eval_vect[prg[i].addr[0]] + eval_vect[prg[i].addr[1]];
 			break;
-		case  O_SUBTRACTION:  // -
+		case  MEP_OP_SUBTRACTION:  // -
 			eval_vect[i] = eval_vect[prg[i].addr[0]] - eval_vect[prg[i].addr[1]];
 			break;
-		case  O_MULTIPLICATION:  // *
+		case  MEP_OP_MULTIPLICATION:  // *
 			eval_vect[i] = eval_vect[prg[i].addr[0]] * eval_vect[prg[i].addr[1]];
 			break;
-		case  O_DIVISION:  //  /
+		case  MEP_OP_DIVISION:  //  /
 			if (fabs(eval_vect[prg[i].addr[1]]) < MEP_DIVISION_PROTECT)
 				is_error_case = true;
 			else
 				eval_vect[i] = eval_vect[prg[i].addr[0]] / eval_vect[prg[i].addr[1]];
 			break;
-		case O_POWER:
+		case MEP_OP_POWER:
 			eval_vect[i] = pow(eval_vect[prg[i].addr[0]], eval_vect[prg[i].addr[1]]);
 			break;
-		case O_SQRT:
+		case MEP_OP_SQRT:
 			if (eval_vect[prg[i].addr[0]] <= 0)
 				is_error_case = true;
 			else
 				eval_vect[i] = sqrt(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_EXP:
+		case MEP_OP_EXP:
 			eval_vect[i] = exp(eval_vect[prg[i].addr[0]]);
 
 			break;
-		case O_POW10:
+		case MEP_OP_POW10:
 			eval_vect[i] = pow(10, eval_vect[prg[i].addr[0]]);
 			break;
-		case O_LN:
+		case MEP_OP_LN:
 			if (eval_vect[prg[i].addr[0]] <= 0)
 				is_error_case = true;
 			else                // an exception occured !!!
 				eval_vect[i] = log(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_LOG10:
+		case MEP_OP_LOG10:
 			if (eval_vect[prg[i].addr[0]] <= 0)
 				is_error_case = true;
 			else
 				eval_vect[i] = log10(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_LOG2:
+		case MEP_OP_LOG2:
 			if (eval_vect[prg[i].addr[0]] <= 0)
 				is_error_case = true;
 			else
 				eval_vect[i] = log2(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_FLOOR:
+		case MEP_OP_FLOOR:
 			eval_vect[i] = floor(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_CEIL:
+		case MEP_OP_CEIL:
 			eval_vect[i] = ceil(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_ABS:
+		case MEP_OP_ABS:
 			eval_vect[i] = fabs(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_INV:
+		case MEP_OP_INV:
 			if (fabs(eval_vect[prg[i].addr[0]]) < MEP_DIVISION_PROTECT)
 				is_error_case = true;
 			else
 				eval_vect[i] = 1.0 / eval_vect[prg[i].addr[0]];
 			break;
-		case O_NEGATE:
+		case MEP_OP_NEGATE:
 			eval_vect[i] = -eval_vect[prg[i].addr[0]];
 			break;
-		case O_X2:
+		case MEP_OP_X2:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] * eval_vect[prg[i].addr[0]];
 			break;
-		case O_MIN:
+		case MEP_OP_MIN:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] < eval_vect[prg[i].addr[1]] ? eval_vect[prg[i].addr[0]] : eval_vect[prg[i].addr[1]];
 			break;
-		case O_MAX:
+		case MEP_OP_MAX:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] > eval_vect[prg[i].addr[1]] ? eval_vect[prg[i].addr[0]] : eval_vect[prg[i].addr[1]];
 			break;
 
-		case O_SIN:
+		case MEP_OP_SIN:
 			eval_vect[i] = sin(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_COS:
+		case MEP_OP_COS:
 			eval_vect[i] = cos(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_TAN:
+		case MEP_OP_TAN:
 			eval_vect[i] = tan(eval_vect[prg[i].addr[0]]);
 			break;
 
-		case O_ASIN:
+		case MEP_OP_ASIN:
 			if (eval_vect[prg[i].addr[0]] < -1 || eval_vect[prg[i].addr[0]] > 1)
 				is_error_case = true;
 			else
 				eval_vect[i] = asin(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_ACOS:
+		case MEP_OP_ACOS:
 			if (eval_vect[prg[i].addr[0]] < -1 || eval_vect[prg[i].addr[0]] > 1)
 				is_error_case = true;
 			else
 				eval_vect[i] = acos(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_ATAN:
+		case MEP_OP_ATAN:
 			eval_vect[i] = atan(eval_vect[prg[i].addr[0]]);
 			break;
-		case O_IFLZ:
+		case MEP_OP_IFLZ:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] < 0 ? eval_vect[prg[i].addr[1]] : eval_vect[prg[i].addr[2]];
 			break;
-		case O_IFALBCD:
+		case MEP_OP_IFALBCD:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] < eval_vect[prg[i].addr[1]] ? eval_vect[prg[i].addr[2]] : eval_vect[prg[i].addr[3]];
 			break;
-		case O_IF_A_OR_B_CD:
+		case MEP_OP_IF_A_OR_B_CD:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] < 0 || eval_vect[prg[i].addr[1]] < 0 ? eval_vect[prg[i].addr[2]] : eval_vect[prg[i].addr[3]];
 			break;
-		case O_IF_A_XOR_B_CD:
+		case MEP_OP_IF_A_XOR_B_CD:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] < 0 != eval_vect[prg[i].addr[1]] < 0 ? eval_vect[prg[i].addr[2]] : eval_vect[prg[i].addr[3]];
 			break;
-		case O_FMOD:
+		case MEP_OP_FMOD:
 			if (fabs(eval_vect[prg[i].addr[1]]) < MEP_DIVISION_PROTECT)
 				is_error_case = true;
 			else
@@ -394,7 +394,7 @@ void t_mep_chromosome::compute_eval_matrix(
 		}
 
 		switch (prg[i].op) {
-		case  O_ADDITION: {  // +
+		case  MEP_OP_ADDITION: {  // +
 			for (unsigned int k = 0; k < num_training_data; k++) {
 				eval[k] = arg1[k] + arg2[k];
 				/*
@@ -406,7 +406,7 @@ void t_mep_chromosome::compute_eval_matrix(
 			}
 		}
 			break;
-		case  O_SUBTRACTION: {  // -
+		case  MEP_OP_SUBTRACTION: {  // -
 			for (unsigned int k = 0; k < num_training_data; k++) {
 				eval[k] = arg1[k] - arg2[k];
 				/*
@@ -418,7 +418,7 @@ void t_mep_chromosome::compute_eval_matrix(
 			}
 		}
 			break;
-		case  O_MULTIPLICATION: {  // *
+		case  MEP_OP_MULTIPLICATION: {  // *
 			for (unsigned int k = 0; k < num_training_data; k++) {
 				eval[k] = arg1[k] * arg2[k];
 				
@@ -430,7 +430,7 @@ void t_mep_chromosome::compute_eval_matrix(
 			}
 		}
 			break;
-		case  O_DIVISION:  //  /
+		case  MEP_OP_DIVISION:  //  /
 			for (unsigned int k = 0; k < num_training_data; k++)
 				if (fabs(arg2[k]) < MEP_DIVISION_PROTECT) {
 					prg[i].op = (int)actual_enabled_variables[mep_unsigned_int_rand(seed, 0, num_actual_variables)];   // the gene is mutated into a terminal, I can also put a constant here!!!!!!!!!!!!!!!
@@ -446,7 +446,7 @@ void t_mep_chromosome::compute_eval_matrix(
 					
 				}
 			break;
-		case O_POWER:
+		case MEP_OP_POWER:
 			for (unsigned int k = 0; k < num_training_data; k++) {
 				eval[k] = pow(arg1[k], arg2[k]);
 				if (errno || isnan(eval[k]) || isinf(eval[k])) {
@@ -455,7 +455,7 @@ void t_mep_chromosome::compute_eval_matrix(
 				}
 			}
 			break;
-		case O_SQRT:
+		case MEP_OP_SQRT:
 			for (unsigned int k = 0; k < num_training_data; k++) {
 				if (arg1[k] <= 0) {
 					prg[i].op = (int)actual_enabled_variables[mep_unsigned_int_rand(seed, 0, num_actual_variables)];   // the gene is mutated into a terminal
@@ -472,7 +472,7 @@ void t_mep_chromosome::compute_eval_matrix(
 				}
 			}
 			break;
-		case O_EXP:
+		case MEP_OP_EXP:
 			for (unsigned int k = 0; k < num_training_data; k++) {
 				eval[k] = exp(arg1[k]);
 				if (errno || isnan(eval[k]) || isinf(eval[k])) {
@@ -482,7 +482,7 @@ void t_mep_chromosome::compute_eval_matrix(
 			}
 
 			break;
-		case O_POW10:
+		case MEP_OP_POW10:
 			for (unsigned int k = 0; k < num_training_data; k++) {
 				eval[k] = pow(10, arg1[k]);
 				if (errno || isnan(eval[k]) || isinf(eval[k])) {
@@ -491,7 +491,7 @@ void t_mep_chromosome::compute_eval_matrix(
 				}
 			}
 			break;
-		case O_LN:
+		case MEP_OP_LN:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				if (arg1[k] <= 0) {
 					prg[i].op = (int)actual_enabled_variables[mep_unsigned_int_rand(seed, 0, num_actual_variables)];   // the gene is mutated into a terminal
@@ -502,7 +502,7 @@ void t_mep_chromosome::compute_eval_matrix(
 				}
 
 			break;
-		case O_LOG10:
+		case MEP_OP_LOG10:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				if (arg1[k] <= 0) {
 					prg[i].op = (int)actual_enabled_variables[mep_unsigned_int_rand(seed, 0, num_actual_variables)];   // the gene is mutated into a terminal
@@ -513,7 +513,7 @@ void t_mep_chromosome::compute_eval_matrix(
 				}
 
 			break;
-		case O_LOG2:
+		case MEP_OP_LOG2:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				if (arg1[k] <= 0) {
 					prg[i].op = (int)actual_enabled_variables[mep_unsigned_int_rand(seed, 0, num_actual_variables)];   // the gene is mutated into a terminal
@@ -523,19 +523,19 @@ void t_mep_chromosome::compute_eval_matrix(
 					eval[k] = log2(arg1[k]);
 				}
 			break;
-		case O_FLOOR:
+		case MEP_OP_FLOOR:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				eval[k] = floor(arg1[k]);
 			break;
-		case O_CEIL:
+		case MEP_OP_CEIL:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				eval[k] = ceil(arg1[k]);
 			break;
-		case O_ABS:
+		case MEP_OP_ABS:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				eval[k] = fabs(arg1[k]);
 			break;
-		case O_INV:
+		case MEP_OP_INV:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				if (fabs(arg1[k]) < MEP_DIVISION_PROTECT) {
 					prg[i].op = (int)actual_enabled_variables[mep_unsigned_int_rand(seed, 0, num_actual_variables)];   // the gene is mutated into a terminal, I can also put a constant here!!!!!!!!!!!!!!!
@@ -551,11 +551,11 @@ void t_mep_chromosome::compute_eval_matrix(
 					
 				}
 			break;
-		case O_NEGATE:
+		case MEP_OP_NEGATE:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				eval[k] = -arg1[k];
 			break;
-		case O_X2:
+		case MEP_OP_X2:
 			for (unsigned int k = 0; k < num_training_data; k++) {
 				eval[k] = arg1[k] * arg1[k];
 				
@@ -566,28 +566,28 @@ void t_mep_chromosome::compute_eval_matrix(
 				
 			}
 			break;
-		case O_MIN:
+		case MEP_OP_MIN:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				eval[k] = arg1[k] < arg2[k] ? arg1[k] : arg2[k];
 			break;
-		case O_MAX:
+		case MEP_OP_MAX:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				eval[k] = arg1[k] > arg2[k] ? arg1[k] : arg2[k];
 			break;
-		case O_SIN:
+		case MEP_OP_SIN:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				eval[k] = sin(arg1[k]);
 			break;
-		case O_COS:
+		case MEP_OP_COS:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				eval[k] = cos(arg1[k]);
 			break;
-		case O_TAN:
+		case MEP_OP_TAN:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				eval[k] = tan(arg1[k]);
 			break;
 
-		case O_ASIN:
+		case MEP_OP_ASIN:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				if (arg1[k] < -1 || arg1[k] > 1) {
 					prg[i].op = (int)actual_enabled_variables[mep_unsigned_int_rand(seed, 0, num_actual_variables)];   // the gene is mutated into a terminal
@@ -597,7 +597,7 @@ void t_mep_chromosome::compute_eval_matrix(
 					eval[k] = asin(arg1[k]);
 
 			break;
-		case O_ACOS:
+		case MEP_OP_ACOS:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				if (arg1[k] < -1 || arg1[k] > 1) {
 					prg[i].op = (int)actual_enabled_variables[mep_unsigned_int_rand(seed, 0, num_actual_variables)];   // the gene is mutated into a terminal
@@ -607,28 +607,28 @@ void t_mep_chromosome::compute_eval_matrix(
 					eval[k] = acos(arg1[k]);
 
 			break;
-		case O_ATAN:
+		case MEP_OP_ATAN:
 			for (unsigned int k = 0; k < num_training_data; k++) {
 				eval[k] = atan(arg1[k]);
 			}
 			break;
-		case O_IFLZ:
+		case MEP_OP_IFLZ:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				eval[k] = arg1[k] < 0 ? arg2[k] : arg3[k];
 			break;
-		case O_IFALBCD:
+		case MEP_OP_IFALBCD:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				eval[k] = arg1[k] < arg2[k] ? arg3[k] : arg4[k];
 			break;
-		case O_IF_A_OR_B_CD:
+		case MEP_OP_IF_A_OR_B_CD:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				eval[k] = arg1[k] < 0 || arg2[k] < 0 ? arg3[k] : arg4[k];
 			break;
-		case O_IF_A_XOR_B_CD:
+		case MEP_OP_IF_A_XOR_B_CD:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				eval[k] = arg1[k] < 0 != arg2[k] < 0 ? arg3[k] : arg4[k];
 			break;
-		case O_FMOD:
+		case MEP_OP_FMOD:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				if (fabs(arg2[k]) < MEP_DIVISION_PROTECT) {
 					prg[i].op = (int)actual_enabled_variables[mep_unsigned_int_rand(seed, 0, num_actual_variables)];   // the gene is mutated into a terminal, I can also put a constant here!!!!!!!!!!!!!!!

@@ -9,39 +9,39 @@
 //-----------------------------------------------------------------
 #include "utils/pugixml.hpp"
 //-----------------------------------------------------------------
-#define O_ADDITION -1
-#define O_SUBTRACTION -2
-#define O_MULTIPLICATION -3
-#define O_DIVISION -4
-#define O_POWER -5
-#define O_SQRT -6
-#define O_EXP -7
-#define O_POW10 -8
-#define O_LN -9
-#define O_LOG10 -10
-#define O_LOG2 -11
-#define O_FLOOR -12
-#define O_CEIL -13
-#define O_ABS -14
-#define O_INV -15
-#define O_X2 -16
-#define O_MIN -17
-#define O_MAX -18
-#define O_SIN -19
-#define O_COS -20
-#define O_TAN -21
-#define O_ASIN -22
-#define O_ACOS -23
-#define O_ATAN -24
-#define O_IFLZ -25
-#define O_IFALBCD -26
-#define O_INPUTS_AVERAGE -27
-#define O_NUM_INPUTS -28
-#define O_NEGATE -29
+#define MEP_OP_ADDITION -1
+#define MEP_OP_SUBTRACTION -2
+#define MEP_OP_MULTIPLICATION -3
+#define MEP_OP_DIVISION -4
+#define MEP_OP_POWER -5
+#define MEP_OP_SQRT -6
+#define MEP_OP_EXP -7
+#define MEP_OP_POW10 -8
+#define MEP_OP_LN -9
+#define MEP_OP_LOG10 -10
+#define MEP_OP_LOG2 -11
+#define MEP_OP_FLOOR -12
+#define MEP_OP_CEIL -13
+#define MEP_OP_ABS -14
+#define MEP_OP_INV -15
+#define MEP_OP_X2 -16
+#define MEP_OP_MIN -17
+#define MEP_OP_MAX -18
+#define MEP_OP_SIN -19
+#define MEP_OP_COS -20
+#define MEP_OP_TAN -21
+#define MEP_OP_ASIN -22
+#define MEP_OP_ACOS -23
+#define MEP_OP_ATAN -24
+#define MEP_OP_IFLZ -25
+#define MEP_OP_IFALBCD -26
+#define MEP_OP_INPUTS_AVERAGE -27
+#define MEP_OP_NUM_INPUTS -28
+#define MEP_OP_NEGATE -29
 
-#define O_IF_A_OR_B_CD -30
-#define O_IF_A_XOR_B_CD -31
-#define O_FMOD -32
+#define MEP_OP_IF_A_OR_B_CD -30
+#define MEP_OP_IF_A_XOR_B_CD -31
+#define MEP_OP_FMOD -32
 
 
 /*

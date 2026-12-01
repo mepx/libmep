@@ -127,44 +127,44 @@ t_mep_error_function_double mep_error_function)
 			errno = 0;
 			bool is_error_case = false;
 			switch (prg[i].op) {
-			case  O_ADDITION:  // +
+			case  MEP_OP_ADDITION:  // +
 				eval_vect[i] = eval_vect[prg[i].addr1] + eval_vect[prg[i].addr2];
 				break;
-			case  O_SUBTRACTION:  // -
+			case  MEP_OP_SUBTRACTION:  // -
 				eval_vect[i] = eval_vect[prg[i].addr1] - eval_vect[prg[i].addr2];
 				break;
-			case  O_MULTIPLICATION:  // *
+			case  MEP_OP_MULTIPLICATION:  // *
 				eval_vect[i] = eval_vect[prg[i].addr1] * eval_vect[prg[i].addr2];
 				break;
-			case  O_DIVISION:  //  /
+			case  MEP_OP_DIVISION:  //  /
 				if (fabs(eval_vect[prg[i].addr2]) < MEP_DIVISION_PROTECT)
 					is_error_case = true;
 				else
 					eval_vect[i] = eval_vect[prg[i].addr1] / eval_vect[prg[i].addr2];
 				break;
-			case O_POWER:
+			case MEP_OP_POWER:
 				eval_vect[i] = pow(eval_vect[prg[i].addr1], eval_vect[prg[i].addr2]);
 				break;
-			case O_SQRT:
+			case MEP_OP_SQRT:
 				if (eval_vect[prg[i].addr1] <= 0)
 					is_error_case = true;
 				else
 					eval_vect[i] = sqrt(eval_vect[prg[i].addr1]);
 				break;
-			case O_EXP:
+			case MEP_OP_EXP:
 				eval_vect[i] = exp(eval_vect[prg[i].addr1]);
 
 				break;
-			case O_POW10:
+			case MEP_OP_POW10:
 				eval_vect[i] = pow(10, eval_vect[prg[i].addr1]);
 				break;
-			case O_LN:
+			case MEP_OP_LN:
 				if (eval_vect[prg[i].addr1] <= 0)
 					is_error_case = true;
 				else                // an exception occured !!!
 					eval_vect[i] = log(eval_vect[prg[i].addr1]);
 				break;
-			case O_LOG10:
+			case MEP_OP_LOG10:
 				if (eval_vect[prg[i].addr1] <= 0)
 					is_error_case = true;
 				else
@@ -176,16 +176,16 @@ t_mep_error_function_double mep_error_function)
 				else
 					eval_vect[i] = log2(eval_vect[prg[i].addr1]);
 				break;
-			case O_FLOOR:
+			case MEP_OP_FLOOR:
 				eval_vect[i] = floor(eval_vect[prg[i].addr1]);
 				break;
-			case O_CEIL:
+			case MEP_OP_CEIL:
 				eval_vect[i] = ceil(eval_vect[prg[i].addr1]);
 				break;
-			case O_ABS:
+			case MEP_OP_ABS:
 				eval_vect[i] = fabs(eval_vect[prg[i].addr1]);
 				break;
-			case O_INV:
+			case MEP_OP_INV:
 				if (fabs(eval_vect[prg[i].addr1]) < MEP_DIVISION_PROTECT)
 					is_error_case = true;
 				else
@@ -194,50 +194,50 @@ t_mep_error_function_double mep_error_function)
 			case O_NEG:
 				eval_vect[i] = -eval_vect[prg[i].addr1];
 				break;
-			case O_X2:
+			case MEP_OP_X2:
 				eval_vect[i] = eval_vect[prg[i].addr1] * eval_vect[prg[i].addr1];
 				break;
-			case O_MIN:
+			case MEP_OP_MIN:
 				eval_vect[i] = eval_vect[prg[i].addr1] < eval_vect[prg[i].addr2] ? eval_vect[prg[i].addr1] : eval_vect[prg[i].addr2];
 				break;
-			case O_MAX:
+			case MEP_OP_ABS:
 				eval_vect[i] = eval_vect[prg[i].addr1] > eval_vect[prg[i].addr2] ? eval_vect[prg[i].addr1] : eval_vect[prg[i].addr2];
 				break;
 
-			case O_SIN:
+			case MEP_OP_SIN:
 				eval_vect[i] = sin(eval_vect[prg[i].addr1]);
 				break;
-			case O_COS:
+			case MEP_OP_COS:
 				eval_vect[i] = cos(eval_vect[prg[i].addr1]);
 				break;
-			case O_TAN:
+			case MEP_OP_TAN:
 				eval_vect[i] = tan(eval_vect[prg[i].addr1]);
 				break;
 
-			case O_ASIN:
+			case MEP_OP_ASIN:
 				eval_vect[i] = asin(eval_vect[prg[i].addr1]);
 				break;
-			case O_ACOS:
+			case MEP_OP_ACOS:
 				eval_vect[i] = acos(eval_vect[prg[i].addr1]);
 				break;
-			case O_ATAN:
+			case MEP_OP_ATAN:
 				eval_vect[i] = atan(eval_vect[prg[i].addr1]);
 				break;
-			case O_IFLZ:
+			case MEP_OP_IFLZ:
 				eval_vect[i] = eval_vect[prg[i].addr1] < 0 ? eval_vect[prg[i].addr2] : eval_vect[prg[i].addr3];
 				break;
-			case O_IFALBCD:
+			case MEP_OP_IFALBCD:
 				eval_vect[i] = eval_vect[prg[i].addr1] < eval_vect[prg[i].addr2] ? eval_vect[prg[i].addr3] : eval_vect[prg[i].addr4];
 				break;
-			case O_IF_A_OR_B_CD:
+			case MEP_OP_IF_A_OR_B_CD:
 				eval_vect[i] = (eval_vect[prg[i].addr1] < 0) || (eval_vect[prg[i].addr2] < 0) ? eval_vect[prg[i].addr3] : eval_vect[prg[i].addr4];
 				break;
 
-			case O_IF_A_XOR_B_CD:
+			case MEP_OP_IF_A_XOR_B_CD:
 				eval_vect[i] = eval_vect[prg[i].addr1] < 0 != eval_vect[prg[i].addr2] < 0 ? eval_vect[prg[i].addr3] : eval_vect[prg[i].addr4];
 				break;
 
-			case O_FMOD:
+			case MEP_OP_IF_A_XOR_B_CD:
 				if (fabs(eval_vect[prg[i].addr2]) < MEP_DIVISION_PROTECT)
 					is_error_case = true;
 				else

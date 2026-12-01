@@ -304,37 +304,37 @@ void t_mep_chromosome::mark(unsigned int position, char* marked)
 		mark(prg[position].addr[0], marked);
 
 		switch (prg[position].op) {
-		case O_ADDITION:
+		case MEP_OP_ADDITION:
 			mark(prg[position].addr[1], marked);
 			break;
-		case O_SUBTRACTION:
+		case MEP_OP_SUBTRACTION:
 			mark(prg[position].addr[1], marked);
 			break;
-		case O_MULTIPLICATION:
+		case MEP_OP_MULTIPLICATION:
 			mark(prg[position].addr[1], marked);
 			break;
-		case O_DIVISION:
+		case MEP_OP_DIVISION:
 			mark(prg[position].addr[1], marked);
 			break;
-		case O_POWER:
+		case MEP_OP_POWER:
 			mark(prg[position].addr[1], marked);
 			break;
-		case O_MIN:
+		case MEP_OP_MIN:
 			mark(prg[position].addr[1], marked);
 			break;
-		case O_MAX:
+		case MEP_OP_ABS:
 			mark(prg[position].addr[1], marked);
 			break;
-		case O_FMOD:
+		case MEP_OP_IF_A_XOR_B_CD:
 			mark(prg[position].addr[1], marked);
 			break;
-		case O_IFLZ:
+		case MEP_OP_IFLZ:
 			mark(prg[position].addr[1], marked);
 			mark(prg[position].addr[2], marked);
 			break;
-		case O_IFALBCD:
-		case O_IF_A_OR_B_CD:
-		case O_IF_A_XOR_B_CD:
+		case MEP_OP_IFALBCD:
+		case MEP_OP_IF_A_OR_B_CD:
+		case MEP_OP_FMOD:
 			mark(prg[position].addr[1], marked);
 			mark(prg[position].addr[2], marked);
 			mark(prg[position].addr[3], marked);

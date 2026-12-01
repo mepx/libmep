@@ -112,13 +112,13 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 									   size_t &capacity)
 {
 	switch (prg[mep_index].op) {
-	case O_ADDITION:
+	case MEP_OP_ADDITION:
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 1);
 		strcat(s_prg, "+");
 		code_to_Latex(prg[mep_index].addr[1], s_prg, capacity);
 		break;
-	case O_SUBTRACTION:
+	case MEP_OP_SUBTRACTION:
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 1);
 		strcat(s_prg, "-");
@@ -132,7 +132,7 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 			strcat(s_prg, ")");
 		}
 		break;
-	case O_MULTIPLICATION:
+	case MEP_OP_MULTIPLICATION:
 		if (prg[prg[mep_index].addr[0]].op < 0) { // it is an operator
 			increase_string_capacity2(s_prg, capacity, 2);
 			strcat(s_prg, "(");
@@ -154,7 +154,7 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 			strcat(s_prg, ")");
 		}
 		break;
-	case O_DIVISION:
+	case MEP_OP_DIVISION:
 		increase_string_capacity2(s_prg, capacity, 8);
 		strcat(s_prg, "\\frac{");
 		
@@ -171,7 +171,7 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 		strcat(s_prg, "}");
 
 		break;
-	case O_POWER:
+	case MEP_OP_POWER:
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "{");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
@@ -181,70 +181,70 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "}");
 		break;
-	case O_SQRT:
+	case MEP_OP_SQRT:
 		increase_string_capacity2(s_prg, capacity, 8);
 		strcat(s_prg, "\\sqrt{");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "}");
 		break;
-	case O_EXP:
+	case MEP_OP_EXP:
 		increase_string_capacity2(s_prg, capacity, 4);
 		strcat(s_prg, "e^{");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "}");
 		break;
-	case O_POW10:
+	case MEP_OP_POW10:
 		increase_string_capacity2(s_prg, capacity, 5);
 		strcat(s_prg, "10^{");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "}");
 		break;
-	case O_LN:
+	case MEP_OP_LN:
 		increase_string_capacity2(s_prg, capacity, 7);
 		strcat(s_prg, "\\ln {");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "}");
 		break;
-	case O_LOG10:
+	case MEP_OP_LOG10:
 		increase_string_capacity2(s_prg, capacity, 12);
 		strcat(s_prg, "\\log_10 {");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "}");
 		break;
-	case O_LOG2:
+	case MEP_OP_LOG2:
 		increase_string_capacity2(s_prg, capacity, 10);
 		strcat(s_prg, "\\log_2 {");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "}");
 		break;
-	case O_FLOOR:
+	case MEP_OP_FLOOR:
 		increase_string_capacity2(s_prg, capacity, 9);
 		strcat(s_prg, "\\floor(");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, ")");
 		break;
-	case O_CEIL:
+	case MEP_OP_CEIL:
 		increase_string_capacity2(s_prg, capacity, 8);
 		strcat(s_prg, "\\ceil(");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, ")");
 		break;
-	case O_ABS:
+	case MEP_OP_ABS:
 		increase_string_capacity2(s_prg, capacity, 7);
 		strcat(s_prg, "\\abs{");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "}");
 		break;
-	case O_INV:
+	case MEP_OP_INV:
 		increase_string_capacity2(s_prg, capacity, 11);
 		strcat(s_prg, "\\frac{1}{");
 
@@ -253,7 +253,7 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 		strcat(s_prg, ")");
 
 		break;
-	case O_NEGATE:
+	case MEP_OP_NEGATE:
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "-");
 
@@ -268,7 +268,7 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 			strcat(s_prg, ")");
 		}
 		break;
-	case O_X2:
+	case MEP_OP_X2:
 		if (prg[prg[mep_index].addr[0]].op < 0) { // it is an operator
 			increase_string_capacity2(s_prg, capacity, 2);
 			strcat(s_prg, "(");
@@ -282,7 +282,7 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 		strcat(s_prg, "^2");
 
 		break;
-	case O_MIN:
+	case MEP_OP_MIN:
 		increase_string_capacity2(s_prg, capacity, 7);
 		strcat(s_prg, "\\min{");
 
@@ -298,7 +298,7 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 		strcat(s_prg, "}");
 
 		break;
-	case O_MAX:
+	case MEP_OP_MAX:
 		increase_string_capacity2(s_prg, capacity, 7);
 		strcat(s_prg, "\\max{");
 
@@ -313,49 +313,49 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "}");
 		break;
-	case O_SIN:
+	case MEP_OP_SIN:
 		increase_string_capacity2(s_prg, capacity, 7);
 		strcat(s_prg, "\\sin{");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "}");
 		break;
-	case O_COS:
+	case MEP_OP_COS:
 		increase_string_capacity2(s_prg, capacity, 7);
 		strcat(s_prg, "\\cos{");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "}");
 		break;
-	case O_TAN:
+	case MEP_OP_TAN:
 		increase_string_capacity2(s_prg, capacity, 7);
 		strcat(s_prg, "\\tan{");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "}");
 		break;
-	case O_ASIN:
+	case MEP_OP_ASIN:
 		increase_string_capacity2(s_prg, capacity, 9);
 		strcat(s_prg, "\\arcsin{");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "}");
 		break;
-	case O_ACOS:
+	case MEP_OP_ACOS:
 		increase_string_capacity2(s_prg, capacity, 9);
 		strcat(s_prg, "\\arccos{");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "}");
 		break;
-	case O_ATAN:
+	case MEP_OP_ATAN:
 		increase_string_capacity2(s_prg, capacity, 9);
 		strcat(s_prg, "arctan{");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "}");
 		break;
-	case O_IFLZ:
+	case MEP_OP_IFLZ:
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "(");
 
@@ -400,7 +400,7 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 		strcat(s_prg, ")");
 
 		break;
-	case O_IFALBCD:
+	case MEP_OP_IFALBCD:
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "(");
 
@@ -458,7 +458,7 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 		strcat(s_prg, ")");
 
 		break;
-	case O_IF_A_OR_B_CD:
+	case MEP_OP_IF_A_OR_B_CD:
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "(");
 
@@ -516,7 +516,7 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 		strcat(s_prg, ")");
 
 		break;
-	case O_IF_A_XOR_B_CD:
+	case MEP_OP_IF_A_XOR_B_CD:
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "(");
 		if (prg[prg[mep_index].addr[0]].op < 0) { // it is an operator
@@ -572,7 +572,7 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, ")");
 		break;
-	case O_FMOD:
+	case MEP_OP_FMOD:
 		
 		if (prg[prg[mep_index].addr[0]].op < 0) { // it is an operator
 			increase_string_capacity2(s_prg, capacity, 2);
@@ -597,10 +597,10 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 
 		break;
 
-	case O_NUM_INPUTS:
+	case MEP_OP_NUM_INPUTS:
 		break;
 
-	case O_INPUTS_AVERAGE:
+	case MEP_OP_INPUTS_AVERAGE:
 		break;
 	default:
 		if (prg[mep_index].op >= 0) { // a variable

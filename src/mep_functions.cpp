@@ -549,134 +549,134 @@ unsigned int t_mep_functions::get_list_of_operators(int *actual_operators)
 	unsigned int num_operators = 0;
 
 	if (use_addition) {
-		actual_operators[num_operators] = O_ADDITION;
+		actual_operators[num_operators] = MEP_OP_ADDITION;
 		num_operators++;
 	}
 	if (use_subtraction) {
-		actual_operators[num_operators] = O_SUBTRACTION;
+		actual_operators[num_operators] = MEP_OP_SUBTRACTION;
 		num_operators++;
 	}
 	if (use_multiplication) {
-		actual_operators[num_operators] = O_MULTIPLICATION;
+		actual_operators[num_operators] = MEP_OP_MULTIPLICATION;
 		num_operators++;
 	}
 	if (use_division) {
-		actual_operators[num_operators] = O_DIVISION;
+		actual_operators[num_operators] = MEP_OP_DIVISION;
 		num_operators++;
 	}
 	if (use_power) {
-		actual_operators[num_operators] = O_POWER;
+		actual_operators[num_operators] = MEP_OP_POWER;
 		num_operators++;
 	}
 	if (use_sqrt) {
-		actual_operators[num_operators] = O_SQRT;
+		actual_operators[num_operators] = MEP_OP_SQRT;
 		num_operators++;
 	}
 	if (use_exp) {
-		actual_operators[num_operators] = O_EXP;
+		actual_operators[num_operators] = MEP_OP_EXP;
 		num_operators++;
 	}
 	if (use_pow10) {
-		actual_operators[num_operators] = O_POW10;
+		actual_operators[num_operators] = MEP_OP_POW10;
 		num_operators++;
 	}
 	if (use_ln) {
-		actual_operators[num_operators] = O_LN;
+		actual_operators[num_operators] = MEP_OP_LN;
 		num_operators++;
 	}
 	if (use_log10) {
-		actual_operators[num_operators] = O_LOG10;
+		actual_operators[num_operators] = MEP_OP_LOG10;
 		num_operators++;
 	}
 	if (use_log2) {
-		actual_operators[num_operators] = O_LOG2;
+		actual_operators[num_operators] = MEP_OP_LOG2;
 		num_operators++;
 	}
 	if (use_floor) {
-		actual_operators[num_operators] = O_FLOOR;
+		actual_operators[num_operators] = MEP_OP_FLOOR;
 		num_operators++;
 	}
 	if (use_ceil) {
-		actual_operators[num_operators] = O_CEIL;
+		actual_operators[num_operators] = MEP_OP_CEIL;
 		num_operators++;
 	}
 	if (use_abs) {
-		actual_operators[num_operators] = O_ABS;
+		actual_operators[num_operators] = MEP_OP_ABS;
 		num_operators++;
 	}
 	if (use_inv) {
-		actual_operators[num_operators] = O_INV;
+		actual_operators[num_operators] = MEP_OP_INV;
 		num_operators++;
 	}
 	if (use_neg) {
-		actual_operators[num_operators] = O_NEGATE;
+		actual_operators[num_operators] = MEP_OP_NEGATE;
 		num_operators++;
 	}
 	if (use_x2) {
-		actual_operators[num_operators] = O_X2;
+		actual_operators[num_operators] = MEP_OP_X2;
 		num_operators++;
 	}
 	if (use_min) {
-		actual_operators[num_operators] = O_MIN;
+		actual_operators[num_operators] = MEP_OP_MIN;
 		num_operators++;
 	}
 	if (use_max) {
-		actual_operators[num_operators] = O_MAX;
+		actual_operators[num_operators] = MEP_OP_ABS;
 		num_operators++;
 	}
 	if (use_sin) {
-		actual_operators[num_operators] = O_SIN;
+		actual_operators[num_operators] = MEP_OP_SIN;
 		num_operators++;
 	}
 	if (use_cos) {
-		actual_operators[num_operators] = O_COS;
+		actual_operators[num_operators] = MEP_OP_COS;
 		num_operators++;
 	}
 	if (use_tan) {
-		actual_operators[num_operators] = O_TAN;
+		actual_operators[num_operators] = MEP_OP_TAN;
 		num_operators++;
 	}
 	if (use_asin) {
-		actual_operators[num_operators] = O_ASIN;
+		actual_operators[num_operators] = MEP_OP_ASIN;
 		num_operators++;
 	}
 	if (use_acos) {
-		actual_operators[num_operators] = O_ACOS;
+		actual_operators[num_operators] = MEP_OP_ACOS;
 		num_operators++;
 	}
 	if (use_atan) {
-		actual_operators[num_operators] = O_ATAN;
+		actual_operators[num_operators] = MEP_OP_ATAN;
 		num_operators++;
 	}
 	if (use_iflz) {
-		actual_operators[num_operators] = O_IFLZ;
+		actual_operators[num_operators] = MEP_OP_IFLZ;
 		num_operators++;
 	}
 	if (use_ifalbcd) {
-		actual_operators[num_operators] = O_IFALBCD;
+		actual_operators[num_operators] = MEP_OP_IFALBCD;
 		num_operators++;
 	}
 	if (use_if_a_or_b_cd) {
-		actual_operators[num_operators] = O_IF_A_OR_B_CD;
+		actual_operators[num_operators] = MEP_OP_IF_A_OR_B_CD;
 		num_operators++;
 	}
 	if (use_if_a_xor_b_cd) {
-		actual_operators[num_operators] = O_IF_A_XOR_B_CD;
+		actual_operators[num_operators] = MEP_OP_IF_A_XOR_B_CD;
 		num_operators++;
 	}
 	
 	if (use_num_inputs) {
-		actual_operators[num_operators] = O_NUM_INPUTS;
+		actual_operators[num_operators] = MEP_OP_NUM_INPUTS;
 		num_operators++;
 	}
 
 	if (use_inputs_average) {
-		actual_operators[num_operators] = O_INPUTS_AVERAGE;
+		actual_operators[num_operators] = MEP_OP_INPUTS_AVERAGE;
 		num_operators++;
 	}
 	
 	if (use_fmod) {
-		actual_operators[num_operators] = O_FMOD;
+		actual_operators[num_operators] = MEP_OP_IF_A_XOR_B_CD;
 		num_operators++;
 	}
 

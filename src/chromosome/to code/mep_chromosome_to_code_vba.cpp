@@ -21,108 +21,108 @@ void print_instruction_to_Basic(int op,
 								char* tmp_s)
 {
 	switch (op) {
-	case O_ADDITION:
+	case MEP_OP_ADDITION:
 		snprintf(tmp_s, 100, "prg(%u) + prg(%u)", adr1, adr2);
 		break;
-	case O_SUBTRACTION:
+	case MEP_OP_SUBTRACTION:
 		snprintf(tmp_s, 100, "prg(%u) - prg(%u)", adr1, adr2);
 		break;
-	case O_MULTIPLICATION:
+	case MEP_OP_MULTIPLICATION:
 		snprintf(tmp_s, 100, "prg(%u) * prg(%u)", adr1, adr2);
 		break;
-	case O_DIVISION:
+	case MEP_OP_DIVISION:
 		if (data_type == MEP_DATA_LONG_LONG)
 			snprintf(tmp_s, 100, "prg(%u) \\ prg(%u)", adr1, adr2);
 		else
 			snprintf(tmp_s, 100, "prg(%u) / prg(%u)", adr1, adr2);
 		break;
-	case O_POWER:
+	case MEP_OP_POWER:
 		snprintf(tmp_s, 100, "prg(%u) ^ prg(%u)", adr1, adr2);
 		break;
-	case O_SQRT:
+	case MEP_OP_SQRT:
 		snprintf(tmp_s, 100, "Sqr(prg(%u))", adr1);
 		break;
-	case O_EXP:
+	case MEP_OP_EXP:
 		snprintf(tmp_s, 100, "Exp(prg(%u))", adr1);
 		break;
-	case O_POW10:
+	case MEP_OP_POW10:
 		snprintf(tmp_s, 100, "10 ^prg(%u)", adr1);
 		break;
-	case O_LN:
+	case MEP_OP_LN:
 		snprintf(tmp_s, 100, "Log(prg(%u))", adr1);
 		break;
-	case O_LOG10:
+	case MEP_OP_LOG10:
 		snprintf(tmp_s, 100, "Log(prg(%u)) / Log(10#)", adr1);
 		break;
-	case O_LOG2:
+	case MEP_OP_LOG2:
 		snprintf(tmp_s, 100, "Log(prg(%u)) / Log(2#)", adr1);
 		break;
-	case O_FLOOR:
+	case MEP_OP_FLOOR:
 		snprintf(tmp_s, 100, "Int(prg(%u))", adr1);// floor
 		break;
-	case O_CEIL:
+	case MEP_OP_CEIL:
 		snprintf(tmp_s, 100, "-Int(-prg(%u))", adr1);// ceil
 		break;
-	case O_ABS:
+	case MEP_OP_ABS:
 		snprintf(tmp_s, 100, "Abs(prg(%u))", adr1);
 		break;
-	case O_INV:
+	case MEP_OP_INV:
 		snprintf(tmp_s, 100, "1/prg(%u)", adr1);
 		break;
-	case O_NEGATE:
+	case MEP_OP_NEGATE:
 		snprintf(tmp_s, 100, "-prg(%u)", adr1);
 		break;
-	case O_X2:
+	case MEP_OP_X2:
 		snprintf(tmp_s, 100, "prg(%u) * prg(%u)", adr1, adr1);
 		break;
-	case O_MIN:
+	case MEP_OP_MIN:
 		snprintf(tmp_s, 100, "IIf (prg(%u) < prg(%u), prg(%u), prg(%u)) ' min", adr1, adr2, adr1, adr2);
 		break;
-	case O_MAX:
+	case MEP_OP_MAX:
 		snprintf(tmp_s, 100, "IIf (prg(%u) > prg(%u), prg(%u), prg(%u)) ' max", adr1, adr2, adr1, adr2);
 		break;
-	case O_SIN:
+	case MEP_OP_SIN:
 		snprintf(tmp_s, 100, "Sin(prg(%u))", adr1);
 		break;
-	case O_COS:
+	case MEP_OP_COS:
 		snprintf(tmp_s, 100, "Cos(prg(%u))", adr1);
 		break;
-	case O_TAN:
+	case MEP_OP_TAN:
 		snprintf(tmp_s, 100, "Tan(prg(%u))", adr1);
 		break;
-	case O_ASIN:
+	case MEP_OP_ASIN:
 		snprintf(tmp_s, 100, "WorksheetFunction.Asin(prg(%u))", adr1);
 		break;
-	case O_ACOS:
+	case MEP_OP_ACOS:
 		snprintf(tmp_s, 100, "WorksheetFunction.Acos(prg(%u))", adr1);
 		break;
-	case O_ATAN:
+	case MEP_OP_ATAN:
 		snprintf(tmp_s, 100, "Atn(prg(%u))", adr1);
 		break;
-	case O_IFLZ:
+	case MEP_OP_IFLZ:
 		snprintf(tmp_s, 100, "IIf (prg(%u) < 0, prg(%u), prg(%u)) ' ifalzbc", adr1, adr2, adr3);
 		break;
-	case O_IFALBCD:
+	case MEP_OP_IFALBCD:
 		snprintf(tmp_s, 100, "IIf (prg(%u) < prg(%u), prg(%u), prg(%u)) ' ifalbcd", adr1, adr2, adr3, adr4);
 		break;
-	case O_IF_A_OR_B_CD:
+	case MEP_OP_IF_A_OR_B_CD:
 		snprintf(tmp_s, 100, "IIf (prg(%u) < 0 Or prg(%u) < 0, prg(%u), prg(%u)) ' if_a_or_b_cd", adr1, adr2, adr3, adr4);
 		break;
-	case O_IF_A_XOR_B_CD:
+	case MEP_OP_IF_A_XOR_B_CD:
 		snprintf(tmp_s, 100, "IIf (prg(%u) < 0 Xor prg(%u) < 0, prg(%u), prg(%u)) ' if_a_xor_b_cd", adr1, adr2, adr3, adr4);
 		break;
-	case O_FMOD:
+	case MEP_OP_FMOD:
 		if (data_type == MEP_DATA_LONG_LONG)
 			snprintf(tmp_s, 100, "prg(%u) Mod prg(%u)", adr1, adr2);
 		else // for double
 			snprintf(tmp_s, 100, "Evaluate(\"MOD(\" & prg(%u) & \",\" & prg(%u) & \")\")", adr1, adr2);
 
 		break;
-	case O_NUM_INPUTS:
+	case MEP_OP_NUM_INPUTS:
 		snprintf(tmp_s, 100, "%d ' num. inputs", 0);
 		break;
 
-	case O_INPUTS_AVERAGE:
+	case MEP_OP_INPUTS_AVERAGE:
 		snprintf(tmp_s, 100, "%lf ' inputs average", 0.0);
 		break;
 
