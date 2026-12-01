@@ -35,14 +35,14 @@
 #define MEP_OP_ATAN -24
 #define MEP_OP_IF_A_L0_B_C -25
 #define MEP_OP_IF_A_L_B_C_D -26
-#define MEP_OP_INPUTS_AVERAGE -27
-#define MEP_OP_NUM_INPUTS -28
 #define MEP_OP_NEGATE -29
 
 #define MEP_OP_IF_A_OR_B_CD -30
 #define MEP_OP_IF_A_XOR_B_CD -31
 #define MEP_OP_FMOD -32
 
+#define MEP_OP_INPUTS_AVERAGE -101
+#define MEP_OP_NUM_INPUTS -102
 
 /*
 #define O_MOD -19

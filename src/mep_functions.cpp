@@ -653,7 +653,7 @@ unsigned int t_mep_functions::get_list_of_operators(int *actual_operators)
 		num_operators++;
 	}
 	if (use_ifalbcd) {
-		actual_operators[num_operators] = MEP_OP_IFALBCD;
+		actual_operators[num_operators] = MEP_OP_IF_A_L_B_C_D;
 		num_operators++;
 	}
 	if (use_if_a_or_b_cd) {
@@ -665,6 +665,11 @@ unsigned int t_mep_functions::get_list_of_operators(int *actual_operators)
 		num_operators++;
 	}
 	
+	if (use_fmod) {
+		actual_operators[num_operators] = MEP_OP_IF_A_XOR_B_CD;
+		num_operators++;
+	}
+
 	if (use_num_inputs) {
 		actual_operators[num_operators] = MEP_OP_NUM_INPUTS;
 		num_operators++;
@@ -675,11 +680,6 @@ unsigned int t_mep_functions::get_list_of_operators(int *actual_operators)
 		num_operators++;
 	}
 	
-	if (use_fmod) {
-		actual_operators[num_operators] = MEP_OP_IF_A_XOR_B_CD;
-		num_operators++;
-	}
-
 	return num_operators;
 }
 //---------------------------------------------------------------------------

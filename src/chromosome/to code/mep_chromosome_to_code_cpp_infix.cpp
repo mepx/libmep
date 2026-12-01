@@ -413,7 +413,7 @@ void t_mep_chromosome::code_to_infix_C(unsigned int mep_index,
 		strcat(s_prg, ")");
 
 		break;
-	case MEP_OP_IFALBCD:
+	case MEP_OP_IF_A_L_B_C_D:
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "(");
 
