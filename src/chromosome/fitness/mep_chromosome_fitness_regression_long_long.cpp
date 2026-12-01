@@ -200,7 +200,7 @@ t_mep_error_function_double mep_error_function)
 			case MEP_OP_MIN:
 				eval_vect[i] = eval_vect[prg[i].addr1] < eval_vect[prg[i].addr2] ? eval_vect[prg[i].addr1] : eval_vect[prg[i].addr2];
 				break;
-			case MEP_OP_ABS:
+			case MEP_OP_MAX:
 				eval_vect[i] = eval_vect[prg[i].addr1] > eval_vect[prg[i].addr2] ? eval_vect[prg[i].addr1] : eval_vect[prg[i].addr2];
 				break;
 

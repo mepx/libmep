@@ -621,7 +621,7 @@ unsigned int t_mep_functions::get_list_of_operators(int *actual_operators)
 		num_operators++;
 	}
 	if (use_max) {
-		actual_operators[num_operators] = MEP_OP_ABS;
+		actual_operators[num_operators] = MEP_OP_MAX;
 		num_operators++;
 	}
 	if (use_sin) {
