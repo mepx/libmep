@@ -253,7 +253,7 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 		strcat(s_prg, ")");
 
 		break;
-	case O_NEG:
+	case O_NEGATE:
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "-");
 

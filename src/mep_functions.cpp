@@ -609,7 +609,7 @@ unsigned int t_mep_functions::get_list_of_operators(int *actual_operators)
 		num_operators++;
 	}
 	if (use_neg) {
-		actual_operators[num_operators] = O_NEG;
+		actual_operators[num_operators] = O_NEGATE;
 		num_operators++;
 	}
 	if (use_x2) {
@@ -935,12 +935,12 @@ bool t_mep_functions::get_inv_enabled(int data_type)const
 	return data_type == MEP_DATA_DOUBLE;
 }
 //---------------------------------------------------------------------------
-bool t_mep_functions::get_neg(void)const
+bool t_mep_functions::get_negate(void)const
 {
 	return use_neg;
 }
 //---------------------------------------------------------------------------
-bool t_mep_functions::get_neg_enabled(int /*data_type*/)const
+bool t_mep_functions::get_negate_enabled(int /*data_type*/)const
 {
 	return true;
 }
@@ -1177,7 +1177,7 @@ void t_mep_functions::set_inv(bool value)
 	modified = true;
 }
 //---------------------------------------------------------------------------
-void t_mep_functions::set_neg(bool value)
+void t_mep_functions::set_negate(bool value)
 {
 	use_neg = value;
 	modified = true;

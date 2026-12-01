@@ -64,7 +64,7 @@ void print_instruction_to_C(int op,
 	case O_INV:
 		snprintf(tmp_s, 100, "1/prg[%u];", adr1);
 		break;
-	case O_NEG:
+	case O_NEGATE:
 		snprintf(tmp_s, 100, "-prg[%u];", adr1);
 		break;
 	case O_X2:

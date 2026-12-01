@@ -86,7 +86,7 @@ bool t_mep_chromosome::evaluate(double *inputs,
 			else
 				eval_vect[i] = 1 / eval_vect[prg[i].addr[0]];
 			break;
-		case O_NEG:
+		case O_NEGATE:
 			eval_vect[i] = -eval_vect[prg[i].addr[0]];
 			break;
 		case O_X2:
@@ -251,7 +251,7 @@ bool t_mep_chromosome::get_first_max_index(double *inputs,
 			else
 				eval_vect[i] = 1.0 / eval_vect[prg[i].addr[0]];
 			break;
-		case O_NEG:
+		case O_NEGATE:
 			eval_vect[i] = -eval_vect[prg[i].addr[0]];
 			break;
 		case O_X2:
@@ -551,7 +551,7 @@ void t_mep_chromosome::compute_eval_matrix(
 					
 				}
 			break;
-		case O_NEG:
+		case O_NEGATE:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				eval[k] = -arg1[k];
 			break;

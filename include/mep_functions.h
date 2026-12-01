@@ -37,7 +37,7 @@
 #define O_IFALBCD -26
 #define O_INPUTS_AVERAGE -27
 #define O_NUM_INPUTS -28
-#define O_NEG -29
+#define O_NEGATE -29
 
 #define O_IF_A_OR_B_CD -30
 #define O_IF_A_XOR_B_CD -31
@@ -158,8 +158,8 @@ class t_mep_functions
 	bool get_inv_enabled(int data_type)const;
 
 	// returns true if the neg -x operator is used
-	bool get_neg(void)const;
-	bool get_neg_enabled(int data_type)const;
+	bool get_negate(void)const;
+	bool get_negate_enabled(int data_type)const;
 
 	// returns true if the x^2 operator is used
 	bool get_x2(void)const;
@@ -266,7 +266,7 @@ class t_mep_functions
 	void set_inv(bool value);
 
 	// sets if the neg -x operator is used or not
-	void set_neg(bool value);
+	void set_negate(bool value);
 
 	// sets if the x^2 operator is used or not
 	void set_x2(bool value);
