@@ -301,7 +301,8 @@ void t_mep_chromosome::swap_pointers(t_mep_chromosome& source)
 void t_mep_chromosome::mark(unsigned int position, char* marked)
 {
 	if ((prg[position].op < 0) && !marked[position]) {
-		mark(prg[position].addr[0], marked); // always mark 1 position
+		if (prg[position].op > MEP_OP_INPUTS_AVERAGE) // ignore some
+			mark(prg[position].addr[0], marked); // always mark 1 position
 
 		switch (prg[position].op) {
 		case MEP_OP_ADDITION:
