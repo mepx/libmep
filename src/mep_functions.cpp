@@ -649,7 +649,7 @@ unsigned int t_mep_functions::get_list_of_operators(int *actual_operators)
 		num_operators++;
 	}
 	if (use_iflz) {
-		actual_operators[num_operators] = MEP_OP_IFLZ;
+		actual_operators[num_operators] = MEP_OP_IF_A_L0_B_C;
 		num_operators++;
 	}
 	if (use_ifalbcd) {

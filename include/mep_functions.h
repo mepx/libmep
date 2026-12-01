@@ -33,8 +33,8 @@
 #define MEP_OP_ASIN -22
 #define MEP_OP_ACOS -23
 #define MEP_OP_ATAN -24
-#define MEP_OP_IFLZ -25
-#define MEP_OP_IFALBCD -26
+#define MEP_OP_IF_A_L0_B_C -25
+#define MEP_OP_IF_A_L_B_C_D -26
 #define MEP_OP_INPUTS_AVERAGE -27
 #define MEP_OP_NUM_INPUTS -28
 #define MEP_OP_NEGATE -29

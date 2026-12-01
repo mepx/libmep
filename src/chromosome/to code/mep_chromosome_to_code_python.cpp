@@ -96,7 +96,7 @@ void print_instruction_to_Python(int op,
 	case MEP_OP_ATAN:
 		snprintf(tmp_s, 100, "math.atan(prg[%u])", adr1);
 		break;
-	case MEP_OP_IFLZ:
+	case MEP_OP_IF_A_L0_B_C:
 		snprintf(tmp_s, 100, "prg[%u] if prg[%u] < 0 else prg[%u] # ifalzbc", adr2, adr1, adr3);
 		break;
 	case MEP_OP_IFALBCD:

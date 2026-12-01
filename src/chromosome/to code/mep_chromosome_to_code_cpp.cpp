@@ -94,10 +94,10 @@ void print_instruction_to_C(int op,
 	case MEP_OP_ATAN:
 		snprintf(tmp_s, 100, "atan(prg[%u]);", adr1);
 		break;
-	case MEP_OP_IFLZ:
+	case MEP_OP_IF_A_L0_B_C:
 		snprintf(tmp_s, 100, "prg[%u] < 0?prg[%u] : prg[%u]; // ifalzbc", adr1, adr2, adr3);
 		break;
-	case MEP_OP_IFALBCD:
+	case MEP_OP_IF_A_L_B_C_D:
 		snprintf(tmp_s, 100, "prg[%u] < prg[%u]?prg[%u] : prg[%u]; // ifalbcd", adr1, adr2, adr3, adr4);
 		break;
 	case MEP_OP_IF_A_OR_B_CD:

@@ -124,10 +124,10 @@ bool t_mep_chromosome::evaluate(double *inputs,
 		case MEP_OP_ATAN:
 			eval_vect[i] = atan(eval_vect[prg[i].addr[0]]);
 			break;
-		case MEP_OP_IFLZ:
+		case MEP_OP_IF_A_L0_B_C:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] < 0 ? eval_vect[prg[i].addr[1]] : eval_vect[prg[i].addr[2]];
 			break;
-		case MEP_OP_IFALBCD:
+		case MEP_OP_IF_A_L_B_C_D:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] < eval_vect[prg[i].addr[1]] ? eval_vect[prg[i].addr[2]] : eval_vect[prg[i].addr[3]];
 			break;
 		case MEP_OP_IF_A_OR_B_CD:
@@ -289,10 +289,10 @@ bool t_mep_chromosome::get_first_max_index(double *inputs,
 		case MEP_OP_ATAN:
 			eval_vect[i] = atan(eval_vect[prg[i].addr[0]]);
 			break;
-		case MEP_OP_IFLZ:
+		case MEP_OP_IF_A_L0_B_C:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] < 0 ? eval_vect[prg[i].addr[1]] : eval_vect[prg[i].addr[2]];
 			break;
-		case MEP_OP_IFALBCD:
+		case MEP_OP_IF_A_L_B_C_D:
 			eval_vect[i] = eval_vect[prg[i].addr[0]] < eval_vect[prg[i].addr[1]] ? eval_vect[prg[i].addr[2]] : eval_vect[prg[i].addr[3]];
 			break;
 		case MEP_OP_IF_A_OR_B_CD:
@@ -612,11 +612,11 @@ void t_mep_chromosome::compute_eval_matrix(
 				eval[k] = atan(arg1[k]);
 			}
 			break;
-		case MEP_OP_IFLZ:
+		case MEP_OP_IF_A_L0_B_C:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				eval[k] = arg1[k] < 0 ? arg2[k] : arg3[k];
 			break;
-		case MEP_OP_IFALBCD:
+		case MEP_OP_IF_A_L_B_C_D:
 			for (unsigned int k = 0; k < num_training_data; k++)
 				eval[k] = arg1[k] < arg2[k] ? arg3[k] : arg4[k];
 			break;

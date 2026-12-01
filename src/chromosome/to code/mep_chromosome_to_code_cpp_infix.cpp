@@ -368,7 +368,7 @@ void t_mep_chromosome::code_to_infix_C(unsigned int mep_index,
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, ")");
 		break;
-	case MEP_OP_IFLZ:
+	case MEP_OP_IF_A_L0_B_C:
 		increase_string_capacity2(s_prg, capacity, 2);
 		strcat(s_prg, "(");
 

@@ -301,40 +301,25 @@ void t_mep_chromosome::swap_pointers(t_mep_chromosome& source)
 void t_mep_chromosome::mark(unsigned int position, char* marked)
 {
 	if ((prg[position].op < 0) && !marked[position]) {
-		mark(prg[position].addr[0], marked);
+		mark(prg[position].addr[0], marked); // always mark 1 position
 
 		switch (prg[position].op) {
 		case MEP_OP_ADDITION:
-			mark(prg[position].addr[1], marked);
-			break;
 		case MEP_OP_SUBTRACTION:
-			mark(prg[position].addr[1], marked);
-			break;
 		case MEP_OP_MULTIPLICATION:
-			mark(prg[position].addr[1], marked);
-			break;
 		case MEP_OP_DIVISION:
-			mark(prg[position].addr[1], marked);
-			break;
 		case MEP_OP_POWER:
-			mark(prg[position].addr[1], marked);
-			break;
 		case MEP_OP_MIN:
+		case MEP_OP_MAX:
 			mark(prg[position].addr[1], marked);
 			break;
-		case MEP_OP_ABS:
-			mark(prg[position].addr[1], marked);
-			break;
-		case MEP_OP_IF_A_XOR_B_CD:
-			mark(prg[position].addr[1], marked);
-			break;
-		case MEP_OP_IFLZ:
+		case MEP_OP_IF_A_L0_B_C:
 			mark(prg[position].addr[1], marked);
 			mark(prg[position].addr[2], marked);
 			break;
-		case MEP_OP_IFALBCD:
+		case MEP_OP_IF_A_XOR_B_CD:
+		case MEP_OP_IF_A_L_B_C_D:
 		case MEP_OP_IF_A_OR_B_CD:
-		case MEP_OP_FMOD:
 			mark(prg[position].addr[1], marked);
 			mark(prg[position].addr[2], marked);
 			mark(prg[position].addr[3], marked);
