@@ -13,6 +13,10 @@
 #ifdef _WIN32
 	#include <windows.h>
 #endif // WIN32
+#ifdef _MSC_VER
+	#define strdup _strdup
+#endif
+//-----------------------------------------------------------------
 //-----------------------------------------------------------------
 #include "mep_data.h"
 #include "utils/func_utils.h"
