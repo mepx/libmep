@@ -225,17 +225,17 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 		break;
 	case MEP_OP_FLOOR:
 		increase_string_capacity2(s_prg, capacity, 9);
-		strcat(s_prg, "\\floor(");
+		strcat(s_prg, "\\floor{");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
-		strcat(s_prg, ")");
+		strcat(s_prg, "}");
 		break;
 	case MEP_OP_CEIL:
 		increase_string_capacity2(s_prg, capacity, 8);
-		strcat(s_prg, "\\ceil(");
+		strcat(s_prg, "\\ceil{");
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
-		strcat(s_prg, ")");
+		strcat(s_prg, "}");
 		break;
 	case MEP_OP_ABS:
 		increase_string_capacity2(s_prg, capacity, 7);
@@ -250,7 +250,7 @@ void t_mep_chromosome::code_to_Latex(unsigned int mep_index,
 
 		code_to_Latex(prg[mep_index].addr[0], s_prg, capacity);
 		increase_string_capacity2(s_prg, capacity, 2);
-		strcat(s_prg, ")");
+		strcat(s_prg, "}");
 
 		break;
 	case MEP_OP_NEGATE:

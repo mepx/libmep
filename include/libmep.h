@@ -4,7 +4,7 @@
 // https://github.com/mepx
 // License: MIT
 //-----------------------------------------------------------------
-#define LIBMEP_VERSION "2026.12.01.0"
+#define LIBMEP_VERSION "2026.12.03.0"
 //-----------------------------------------------------------------
 #ifndef libmep_H
 #define libmep_H
